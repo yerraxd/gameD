@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Шахта Robux: умножение и деление</title>
+<meta name="claude:search" content="Учебная игра для 4 класса про письменное умножение и деление. Три мира в стиле Minecraft и Roblox: шахта умножения, деревня с делением и остатком, замок с делением столбиком. Ответы вводятся на цифровой клавиатуре, есть подсказки по шагам, монеты Robux и испанские слова.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+:root{--bg:#CDEBFF;--panel:#FFFFFF;--ink:#1E2230;--mute:#46506B;--grass:#5DAA3A;--dirt:#8B5A2B;--gold:#FFC93C;--dia:#2BC4C0;--bad:#FFE3DE;--ok:#DDF5D0;--line:#1E2230;--dk:#1E2230}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141A2B;--panel:#232B42;--ink:#F5F3EE;--mute:#B9C2DC;--bad:#4D2B30;--ok:#27442C;--line:#0A0E1A}}
+:root[data-theme="dark"]{--bg:#141A2B;--panel:#232B42;--ink:#F5F3EE;--mute:#B9C2DC;--bad:#4D2B30;--ok:#27442C;--line:#0A0E1A}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:'Rubik',system-ui,sans-serif;font-size:22px;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);touch-action:manipulation}
+.wrap{max-width:980px;margin:0 auto;padding:16px 20px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ground{height:22px;background:var(--grass);border-bottom:12px solid var(--dirt);margin:10px 0 18px}
+h1{font-size:52px;font-weight:800;line-height:1.05;margin:0}
+h2{font-size:34px;font-weight:800;margin:0}
+p{margin:0;line-height:1.3}
+.mute{color:var(--mute)}
+.es{font-weight:700;color:#0A5FA8}
+:root[data-theme="dark"] .es{color:#7FD0FF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .es{color:#7FD0FF}}
+.card{background:var(--panel);border:4px solid var(--line);border-radius:6px;padding:20px;box-shadow:inset -6px -6px 0 rgba(0,0,0,.12),inset 6px 6px 0 rgba(255,255,255,.25)}
+.btn{font:800 26px 'Rubik',sans-serif;color:var(--dk);background:var(--gold);border:4px solid var(--line);border-radius:6px;min-height:68px;padding:8px 20px;cursor:pointer;box-shadow:inset -6px -6px 0 rgba(0,0,0,.22),inset 6px 6px 0 rgba(255,255,255,.4)}
+.btn:active{transform:translateY(3px)}
+.btn:focus-visible,.f:focus-visible{outline:4px solid var(--dia);outline-offset:3px}
+.btn.g{background:var(--grass)}.btn.s{background:#C9CED8}
+.pts{font-weight:800;font-size:28px}
+.worlds{display:grid;gap:16px;margin:18px 0}
+.world{display:flex;align-items:center;gap:18px;text-align:left;width:100%;font:inherit;color:var(--ink);cursor:pointer}
+.world .em{font-size:60px}
+.world b{font-size:32px;display:block}
+.stars{margin-left:auto;font-size:34px;white-space:nowrap}
+.av{display:flex;flex-direction:column;align-items:center;gap:3px;flex:none}
+.av .h{width:56px;height:56px;background:#E8B98A;border:4px solid var(--line);display:flex;justify-content:space-around;align-items:center;padding:0 8px}
+.av .h i{width:9px;height:9px;background:var(--dk);display:block}
+.av .b{width:72px;height:56px;background:#00A2FF;border:4px solid var(--line)}
+.av .l{display:flex;gap:4px}.av .l i{width:32px;height:30px;background:#3B3F8C;border:4px solid var(--line);display:block}
+.say{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.bubble{background:var(--panel);border:4px solid var(--line);border-radius:6px;padding:12px 16px;font-weight:500;flex:1}
+.prog{display:flex;gap:6px;margin:12px 0}
+.prog i{flex:1;height:22px;background:#9AA3B5;border:3px solid var(--line);display:block}
+.prog i.d{background:var(--grass)}.prog i.c{background:var(--gold)}
+.q{text-align:center}
+.tag{display:inline-block;background:var(--dia);color:var(--dk);font-weight:700;padding:4px 14px;border:3px solid var(--line);margin-bottom:10px}
+.story{font-size:30px;font-weight:500;margin:8px 0 12px}
+.col{display:inline-block;text-align:right;font-size:80px;font-weight:800;line-height:1.1}
+.col hr{border:0;border-top:7px solid var(--ink);margin:4px 0}
+.big{font-size:80px;font-weight:800;line-height:1.1}
+.blks{margin:6px 0}.blks i{display:inline-block;width:26px;height:26px;margin:3px;background:var(--dirt);border:3px solid rgba(0,0,0,.4)}
+.blks i:nth-child(3n){background:var(--dia)}.blks i:nth-child(5n){background:var(--gold)}
+.fl{display:flex;gap:18px;justify-content:center;margin:14px 0 6px}
+.fw{display:flex;flex-direction:column;align-items:center;gap:4px}
+.f{font:800 60px 'Rubik',sans-serif;min-width:150px;height:92px;background:var(--panel);color:var(--ink);border:4px solid var(--line);border-radius:6px;cursor:pointer}
+.f.on{outline:6px solid var(--gold);outline-offset:0}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:440px;margin:14px auto 0}
+.pad .btn{font-size:40px;min-height:78px;padding:4px}
+.msg{border:4px solid var(--line);border-radius:6px;padding:14px 18px;margin:12px 0;text-align:left;font-size:24px}
+.msg.ok{background:var(--ok)}.msg.bad{background:var(--bad)}
+.msg b{font-size:30px}
+.pop{animation:pop .45s}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.glos{display:grid;gap:10px;margin:14px 0}
+.glos div{display:flex;justify-content:space-between;gap:12px;border-bottom:3px dashed var(--mute);padding-bottom:8px}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+@media (max-width:640px){body{font-size:19px}h1{font-size:40px}.col,.big{font-size:60px}.f{font-size:48px;min-width:110px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><div class="pts" id="pts">🪙 0 Robux</div><button class="btn s" data-a="home" style="min-height:52px;font-size:20px">Меню</button></div>
+<div class="ground"></div>
+<div id="app"></div>
+</div>
+<script>
+const M=(a,b,t)=>({k:'mul',a,b,t,Q:a*b,F:1});
+const D=(a,b,t)=>({k:'div',a,b,t,Q:a/b,F:1});
+const R=(a,b,t)=>({k:'rem',a,b,t,Q:Math.floor(a/b),r:a%b,F:2});
+const L=(a,b)=>({k:'long',a,b,t:'Раздели столбиком в тетради и впиши ответ',Q:a/b,F:1});
+const W=[
+{id:'mul',n:'Шахта умножения',es:'Multiplicación',em:'⛏️',q:[M(32,3,'3 кирки по 32 Robux. Сколько Robux всего?'),M(27,3,'3 скина по 27 Robux. Сколько Robux всего?'),M(18,4,'4 меча по 18 Robux. Сколько Robux всего?'),M(56,4,'4 плаща по 56 Robux. Сколько Robux всего?'),M(126,3,'3 сундука по 126 Robux. Сколько Robux всего?')]},
+{id:'div',n:'Деревня: делим поровну',es:'División y resto',em:'🏘️',q:[D(12,4,'12 блоков на 4 игроков поровну. По сколько у каждого?'),D(24,6,'24 Robux на 6 друзей поровну. По сколько у каждого?'),D(35,7,'35 алмазов на 7 игроков поровну. По сколько у каждого?'),R(17,5,'У тебя 17 Robux, скин стоит 5. Сколько скинов и сколько Robux останется?'),R(23,4,'23 блока на 4 сундука поровну. По сколько в сундуке и сколько останется?'),R(31,7,'31 Robux, предмет стоит 7. Сколько предметов и сколько останется?')]},
+{id:'long',n:'Замок: деление столбиком',es:'División larga',em:'🏰',q:[L(84,4),L(75,5),L(68,2),L(90,6),L(84,7)]}
+];
+const TAG={mul:'multiplicar = умножать',div:'dividir = делить · repartir = раздавать поровну',rem:'el cociente = частное · el resto = остаток',long:'dividir = делить · la división larga = деление столбиком'};
+const OK=[['¡Correcto!','Верно!'],['¡Excelente!','Отлично!'],['¡Muy bien!','Очень хорошо!'],['¡Genial!','Здорово!']];
+let best={};try{best=JSON.parse(localStorage.getItem('rxbest')||'{}')}catch(e){}
+const S={scr:'home',w:0,i:0,pts:0,tries:0,st:'ask',v:['',''],act:0,say:'Привет! Выбери мир и начинай добычу Robux!',total:0};
+const app=document.getElementById('app');
+function mulH(a,b){const d=String(a).split('').reverse();let c=0;return d.map((x,i)=>{const p=x*b+c,last=i==d.length-1;const s=x+' × '+b+(c?' + '+c:'')+' = '+p+': '+(last?'пишем '+p:'пишем '+p%10+', '+Math.floor(p/10)+' несём');c=Math.floor(p/10);return s}).join('. ')}
+function divH(a,b){const d=String(a).split('').map(Number);let r=0,st=false,o=[];d.forEach((x,i)=>{const c=r*10+x;if(!st&&c<b&&i<d.length-1){o.push(c+' меньше '+b+' — берём следующую цифру');r=c;return}st=true;const q=Math.floor(c/b);o.push(c+' ÷ '+b+' = '+q+', '+q+' × '+b+' = '+q*b+', '+c+' − '+q*b+' = '+(c-q*b));r=c-q*b});return o.join('. ')}
+function hint(q){if(q.k=='mul')return mulH(q.a,q.b);if(q.k=='div')return 'Вспомни таблицу умножения: '+q.b+' × ? = '+q.a;if(q.k=='rem')return 'Ищем в таблице: '+q.b+' × '+q.Q+' = '+q.b*q.Q+' (не больше '+q.a+'). Остаток: '+q.a+' − '+q.b*q.Q+' = '+q.r;return divH(q.a,q.b)}
+function ansTxt(q){return q.k=='rem'?q.Q+' (ост. '+q.r+')':String(q.Q)}
+function start(w){Object.assign(S,{scr:'play',w:w,i:0,pts:0,total:0,tries:0,st:'ask',v:['',''],act:0,say:'Ты справишься! Ошибки — это тренировка.'})}
+function check(){const q=W[S.w].q[S.i];const exp=q.F==2?[q.Q,q.r]:[q.Q];if(exp.some((e,k)=>S.v[k]===''))return;const good=exp.every((e,k)=>Number(S.v[k])===e);if(good){const g=S.tries==0?10:5;S.pts+=g;S.total+=g;S.st='ok';S.ok=OK[Math.floor(Math.random()*OK.length)];S.say=S.ok[0]+' '+S.ok[1]}else{S.tries++;if(S.tries>=2){S.st='show';S.say='Смотри, как решается, — и идём дальше!'}else{S.st='hint';S.v=['',''];S.act=0;S.say='Ничего страшного! Ошибка — тоже шаг. Прочитай подсказку.'}}draw()}
+function next(){const w=W[S.w];if(S.i>=w.q.length-1){const mx=w.q.length*10,s=S.pts>=mx*.8?3:S.pts>=mx*.5?2:1;if(s>(best[w.id]||0)){best[w.id]=s;try{localStorage.setItem('rxbest',JSON.stringify(best))}catch(e){}}S.scr='end';S.stars=s}else{S.i++;S.tries=0;S.st='ask';S.v=['',''];S.act=0;S.say='Следующий уровень! Давай!'}draw()}
+function press(d){if(S.st=='ok'||S.st=='show'||S.scr!='play')return;const q=W[S.w].q[S.i];if(String(S.v[S.act]).length<4)S.v[S.act]+=d;draw()}
+function back(){if(S.st=='ok'||S.st=='show')return;S.v[S.act]=S.v[S.act].slice(0,-1);draw()}
+const av='<div class="av"><div class="h"><i></i><i></i></div><div class="b"></div><div class="l"><i></i><i></i></div></div>';
+function draw(){document.getElementById('pts').textContent='🪙 '+S.total+' Robux';
+if(S.scr=='home'){app.innerHTML='<div class="say">'+av+'<div class="bubble">'+S.say+'</div></div><h1>Шахта Robux</h1><p class="es">Multiplicación y división</p><div class="worlds">'+W.map((w,k)=>'<button class="card world" data-a="w" data-k="'+k+'"><span class="em">'+w.em+'</span><span><b>'+w.n+'</b><span class="es">'+w.es+'</span></span><span class="stars">'+('⭐'.repeat(best[w.id]||0)||'☆☆☆')+'</span></button>').join('')+'</div><div class="row"><button class="btn" data-a="voc">Vocabulario · Словарик</button></div>';return}
+if(S.scr=='voc'){const T=[['multiplicar','умножать'],['dividir','делить'],['repartir','раздавать поровну'],['el producto','результат умножения'],['el cociente','результат деления'],['el resto','остаток'],['¡Muy bien!','Очень хорошо!']];app.innerHTML='<div class="card"><h2>Vocabulario · Словарик</h2><div class="glos">'+T.map(t=>'<div><b class="es">'+t[0]+'</b><span>'+t[1]+'</span></div>').join('')+'</div><div class="row"><button class="btn g" data-a="home">Назад в меню</button></div></div>';return}
+if(S.scr=='end'){const w=W[S.w];app.innerHTML='<div class="card q pop"><h1>'+'⭐'.repeat(S.stars)+'</h1><h2>¡Felicidades! Поздравляю!</h2><p class="story">Мир «'+w.n+'» пройден. Ты собрала '+S.pts+' Robux из '+w.q.length*10+'.</p><div class="row"><button class="btn g" data-a="w" data-k="'+S.w+'">Играть ещё раз</button><button class="btn" data-a="home">В меню</button></div></div>';return}
+const w=W[S.w],q=w.q[S.i],done=S.st=='ok'||S.st=='show';
+const prog='<div class="prog">'+w.q.map((x,k)=>'<i class="'+(k<S.i||(k==S.i&&done)?'d':k==S.i?'c':'')+'"></i>').join('')+'</div>';
+let vis='';if(q.k=='mul')vis='<div class="col"><div>'+q.a+'</div><div>× '+q.b+'</div><hr><div>?</div></div>';else{vis='<div class="big">'+q.a+' ÷ '+q.b+' = ?</div>';if(q.k!='long'&&q.a<=48)vis+='<div class="blks">'+'<i></i>'.repeat(q.a)+'</div>'}
+const lab=q.F==2?['cociente · частное','resto · остаток']:['ответ'];
+const fl='<div class="fl">'+lab.map((l,k)=>'<div class="fw"><button class="f'+(S.act==k&&!done?' on':'')+'" data-a="f" data-k="'+k+'">'+(S.v[k]===''?'':S.v[k])+'</button><span class="mute">'+l+'</span></div>').join('')+'</div>';
+let msg='';if(S.st=='hint')msg='<div class="msg bad"><b>Почти! Подсказка:</b><br>'+hint(q)+'</div>';if(S.st=='ok')msg='<div class="msg ok pop"><b>'+S.ok[0]+' '+S.ok[1]+'</b> Ответ: '+ansTxt(q)+(S.tries==0?' · +10 Robux':' · +5 Robux')+'</div>';if(S.st=='show')msg='<div class="msg bad"><b>Ответ: '+ansTxt(q)+'</b><br>'+hint(q)+'</div>';
+const pad=done?'<div class="row"><button class="btn g" data-a="nx" style="min-width:260px">Дальше ▶</button></div>':'<div class="pad">'+[1,2,3,4,5,6,7,8,9].map(n=>'<button class="btn" data-a="d" data-k="'+n+'">'+n+'</button>').join('')+'<button class="btn s" data-a="bk">⌫</button><button class="btn" data-a="d" data-k="0">0</button><button class="btn g" data-a="ok">OK</button></div>';
+app.innerHTML='<div class="say">'+av+'<div class="bubble">'+S.say+'</div></div><h2>'+w.em+' '+w.n+' <span class="es" style="font-size:22px">'+w.es+'</span></h2>'+prog+'<div class="card q"><span class="tag">'+TAG[q.k]+'</span><p class="story">'+q.t+'</p>'+vis+fl+msg+pad+'</div>'}
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,k=Number(b.dataset.k);if(a=='w'){start(k);draw()}else if(a=='d')press(k);else if(a=='bk')back();else if(a=='ok')check();else if(a=='f'){S.act=k;draw()}else if(a=='nx')next();else if(a=='voc'){S.scr='voc';draw()}else if(a=='home'){S.scr='home';draw()}});
+document.querySelector('[data-a="home"]').addEventListener('click',()=>{S.scr='home';S.say='Выбери мир и начинай добычу Robux!';draw()});
+document.addEventListener('keydown',e=>{if(S.scr!='play')return;if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key=='Backspace')back();else if(e.key=='Enter'){S.st=='ok'||S.st=='show'?next():check()}});
+draw();
+</script>
+</body>
+</html>
