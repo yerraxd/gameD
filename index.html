@@ -1,122 +1,183 @@
-<!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<title>Шахта Robux: умножение и деление</title>
-<meta name="claude:search" content="Учебная игра для 4 класса про письменное умножение и деление. Три мира в стиле Minecraft и Roblox: шахта умножения, деревня с делением и остатком, замок с делением столбиком. Ответы вводятся на цифровой клавиатуре, есть подсказки по шагам, монеты Robux и испанские слова.">
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<title>Геометрический квест</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Игра-квест по геометрии для школьницы: доказать подударность (равенство) треугольников по признакам ССС, САС и УСУ. Тема Майнкрафт: шахта, алмазы, кирки, пиксельные блоки. Восемь уровней с чертежами, алмазы-звёзды, опыт, ранги и значки-награды. Похоже на обучающий тренажёр или викторину.">
 <style>
-:root{--bg:#CDEBFF;--panel:#FFFFFF;--ink:#1E2230;--mute:#46506B;--grass:#5DAA3A;--dirt:#8B5A2B;--gold:#FFC93C;--dia:#2BC4C0;--bad:#FFE3DE;--ok:#DDF5D0;--line:#1E2230;--dk:#1E2230}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141A2B;--panel:#232B42;--ink:#F5F3EE;--mute:#B9C2DC;--bad:#4D2B30;--ok:#27442C;--line:#0A0E1A}}
-:root[data-theme="dark"]{--bg:#141A2B;--panel:#232B42;--ink:#F5F3EE;--mute:#B9C2DC;--bad:#4D2B30;--ok:#27442C;--line:#0A0E1A}
+:root{--bg:#f6f3ff;--card:#fff;--ink:#241b3a;--mut:#6b6485;--pri:#7c4dff;--pk:#ff6fb1;--ok:#22a06b;--bad:#e5484d;--line:#ddd4f5;--t1:#ffd6e8;--t2:#cfe3ff;--okb:#d9f5e8;--badb:#fde0e1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17132a;--card:#241d3d;--ink:#f1ecff;--mut:#a79fc4;--line:#3a3160;--t1:#7a2f55;--t2:#2f4d80;--okb:#16452f;--badb:#5a2227}}
+:root[data-theme="dark"]{--bg:#17132a;--card:#241d3d;--ink:#f1ecff;--mut:#a79fc4;--line:#3a3160;--t1:#7a2f55;--t2:#2f4d80;--okb:#16452f;--badb:#5a2227}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%}
-body{background:var(--bg);color:var(--ink);font-family:'Rubik',system-ui,sans-serif;font-size:22px;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);touch-action:manipulation}
-.wrap{max-width:980px;margin:0 auto;padding:16px 20px 40px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.ground{height:22px;background:var(--grass);border-bottom:12px solid var(--dirt);margin:10px 0 18px}
-h1{font-size:52px;font-weight:800;line-height:1.05;margin:0}
-h2{font-size:34px;font-weight:800;margin:0}
-p{margin:0;line-height:1.3}
-.mute{color:var(--mute)}
-.es{font-weight:700;color:#0A5FA8}
-:root[data-theme="dark"] .es{color:#7FD0FF}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .es{color:#7FD0FF}}
-.card{background:var(--panel);border:4px solid var(--line);border-radius:6px;padding:20px;box-shadow:inset -6px -6px 0 rgba(0,0,0,.12),inset 6px 6px 0 rgba(255,255,255,.25)}
-.btn{font:800 26px 'Rubik',sans-serif;color:var(--dk);background:var(--gold);border:4px solid var(--line);border-radius:6px;min-height:68px;padding:8px 20px;cursor:pointer;box-shadow:inset -6px -6px 0 rgba(0,0,0,.22),inset 6px 6px 0 rgba(255,255,255,.4)}
-.btn:active{transform:translateY(3px)}
-.btn:focus-visible,.f:focus-visible{outline:4px solid var(--dia);outline-offset:3px}
-.btn.g{background:var(--grass)}.btn.s{background:#C9CED8}
-.pts{font-weight:800;font-size:28px}
-.worlds{display:grid;gap:16px;margin:18px 0}
-.world{display:flex;align-items:center;gap:18px;text-align:left;width:100%;font:inherit;color:var(--ink);cursor:pointer}
-.world .em{font-size:60px}
-.world b{font-size:32px;display:block}
-.stars{margin-left:auto;font-size:34px;white-space:nowrap}
-.av{display:flex;flex-direction:column;align-items:center;gap:3px;flex:none}
-.av .h{width:56px;height:56px;background:#E8B98A;border:4px solid var(--line);display:flex;justify-content:space-around;align-items:center;padding:0 8px}
-.av .h i{width:9px;height:9px;background:var(--dk);display:block}
-.av .b{width:72px;height:56px;background:#00A2FF;border:4px solid var(--line)}
-.av .l{display:flex;gap:4px}.av .l i{width:32px;height:30px;background:#3B3F8C;border:4px solid var(--line);display:block}
-.say{display:flex;gap:16px;align-items:center;margin-bottom:14px}
-.bubble{background:var(--panel);border:4px solid var(--line);border-radius:6px;padding:12px 16px;font-weight:500;flex:1}
-.prog{display:flex;gap:6px;margin:12px 0}
-.prog i{flex:1;height:22px;background:#9AA3B5;border:3px solid var(--line);display:block}
-.prog i.d{background:var(--grass)}.prog i.c{background:var(--gold)}
-.q{text-align:center}
-.tag{display:inline-block;background:var(--dia);color:var(--dk);font-weight:700;padding:4px 14px;border:3px solid var(--line);margin-bottom:10px}
-.story{font-size:30px;font-weight:500;margin:8px 0 12px}
-.col{display:inline-block;text-align:right;font-size:80px;font-weight:800;line-height:1.1}
-.col hr{border:0;border-top:7px solid var(--ink);margin:4px 0}
-.big{font-size:80px;font-weight:800;line-height:1.1}
-.blks{margin:6px 0}.blks i{display:inline-block;width:26px;height:26px;margin:3px;background:var(--dirt);border:3px solid rgba(0,0,0,.4)}
-.blks i:nth-child(3n){background:var(--dia)}.blks i:nth-child(5n){background:var(--gold)}
-.fl{display:flex;gap:18px;justify-content:center;margin:14px 0 6px}
-.fw{display:flex;flex-direction:column;align-items:center;gap:4px}
-.f{font:800 60px 'Rubik',sans-serif;min-width:150px;height:92px;background:var(--panel);color:var(--ink);border:4px solid var(--line);border-radius:6px;cursor:pointer}
-.f.on{outline:6px solid var(--gold);outline-offset:0}
-.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:440px;margin:14px auto 0}
-.pad .btn{font-size:40px;min-height:78px;padding:4px}
-.msg{border:4px solid var(--line);border-radius:6px;padding:14px 18px;margin:12px 0;text-align:left;font-size:24px}
-.msg.ok{background:var(--ok)}.msg.bad{background:var(--bad)}
-.msg b{font-size:30px}
-.pop{animation:pop .45s}
-@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
-.glos{display:grid;gap:10px;margin:14px 0}
-.glos div{display:flex;justify-content:space-between;gap:12px;border-bottom:3px dashed var(--mute);padding-bottom:8px}
-.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:14px}
-@media (max-width:640px){body{font-size:19px}h1{font-size:40px}.col,.big{font-size:60px}.f{font-size:48px;min-width:110px}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<div class="top"><div class="pts" id="pts">🪙 0 Robux</div><button class="btn s" data-a="home" style="min-height:52px;font-size:20px">Меню</button></div>
-<div class="ground"></div>
-<div id="app"></div>
-</div>
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:24px;margin:0}
+.top{background:linear-gradient(135deg,var(--pri),var(--pk));color:#fff;border-radius:20px;padding:16px 18px;margin-bottom:14px}
+.top small{opacity:.9}
+.bar{height:10px;background:rgba(255,255,255,.3);border-radius:9px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;border-radius:9px;transition:width .6s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.lv{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px;text-align:center;cursor:pointer;font:inherit;color:inherit}
+.lv:hover:not(:disabled){border-color:var(--pri);transform:translateY(-2px)}
+.lv:disabled{opacity:.45;cursor:default}
+.lv b{display:block;font-size:30px;line-height:1.2}
+.lv span{display:block;font-size:13px;color:var(--mut)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
+.scene{font-size:13px;color:var(--mut);margin-bottom:4px}
+svg{width:100%;max-width:420px;display:block;margin:6px auto;overflow:visible}
+.chips{display:grid;gap:8px;margin-top:8px}
+.chip{font:inherit;color:inherit;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer}
+.chip.on{border-color:var(--pri);background:var(--t2)}
+.chip.ok{border-color:var(--ok);background:var(--okb)}
+.chip.bad{border-color:var(--bad);background:var(--badb);animation:sh .4s}
+.btn{font:inherit;font-weight:700;border:0;border-radius:14px;padding:12px 18px;background:var(--pri);color:#fff;cursor:pointer}
+.btn.g{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.4}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.crit{flex:1;min-width:110px;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:10px;font:inherit;cursor:pointer;text-align:center}
+.crit b{display:block;font-size:20px}.crit span{font-size:12px;color:var(--mut)}
+.msg{margin-top:8px;font-size:14px;color:var(--mut)}
+.ov{position:fixed;inset:0;background:rgba(20,10,40,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
+.modal{background:var(--card);border-radius:24px;padding:22px;max-width:380px;width:100%;text-align:center}
+.modal .big{font-size:54px;line-height:1.1}
+.st{font-size:34px;letter-spacing:4px}
+.conf{position:fixed;top:-30px;font-size:26px;pointer-events:none;z-index:9;animation:fall 2.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.8}}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.back{background:none;border:0;font:inherit;color:var(--pri);cursor:pointer;padding:0 0 8px;font-weight:700}
+:root{--bg:#8ec5ff;--card:#c6c6c6;--blk:#e6e6e6;--ink:#1f1f1f;--mut:#3d3d3d;--line:#373737;--pri:#3f8a22;--pk:#d63b2f;--ok:#2e7d32;--bad:#c62828;--t1:#f6c453;--t2:#6fe3e1;--okb:#b9ecaa;--badb:#f4b0aa}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1b2f;--card:#3a3a3a;--blk:#2b2b2b;--ink:#f2f2f2;--mut:#c4c4c4;--line:#0f0f0f;--pri:#3f8a22;--pk:#ff5a4d;--ok:#6fcf3d;--bad:#ff6b5e;--t1:#9c7a1c;--t2:#1f8f94;--okb:#24521f;--badb:#5e2420}}
+:root[data-theme="dark"]{--bg:#1b1b2f;--card:#3a3a3a;--blk:#2b2b2b;--ink:#f2f2f2;--mut:#c4c4c4;--line:#0f0f0f;--pri:#3f8a22;--pk:#ff5a4d;--ok:#6fcf3d;--bad:#ff6b5e;--t1:#9c7a1c;--t2:#1f8f94;--okb:#24521f;--badb:#5e2420}
+body{background-color:var(--bg);background-image:conic-gradient(rgba(0,0,0,.06) 25%,transparent 0 50%,rgba(0,0,0,.06) 0 75%,transparent 0);background-size:48px 48px}
+.card,.lv,.modal,.top,.chip,.crit,.btn,.bar,.bar i{border-radius:0}
+.card,.lv,.modal,.top{border:4px solid var(--line);box-shadow:inset -4px -4px 0 rgba(0,0,0,.25),inset 4px 4px 0 rgba(255,255,255,.3)}
+.chip,.crit,.btn{border:3px solid var(--line);box-shadow:inset -3px -3px 0 rgba(0,0,0,.25),inset 3px 3px 0 rgba(255,255,255,.3)}
+.chip,.crit{background:var(--blk)}
+.lv:hover:not(:disabled){transform:none;border-color:#fff}
+.top{background:linear-gradient(#5db33a 0 14px,#7a4a21 14px);padding-top:30px;color:#fff}
+.top .bar{background:#1b1b1b;border:2px solid #000}
+.bar i{background:#7cfc00}
+h1,h2,.btn,.crit b{font-family:"Press Start 2P",monospace}
+h1{font-size:16px;line-height:1.5}h2{font-size:13px;line-height:1.6}.btn{font-size:10px;line-height:1.6}.crit b{font-size:14px}
+.back{color:#fff;text-shadow:1px 1px 0 #000}
+</style></head>
+<body><div id="app"></div><div id="ov"></div>
 <script>
-const M=(a,b,t)=>({k:'mul',a,b,t,Q:a*b,F:1});
-const D=(a,b,t)=>({k:'div',a,b,t,Q:a/b,F:1});
-const R=(a,b,t)=>({k:'rem',a,b,t,Q:Math.floor(a/b),r:a%b,F:2});
-const L=(a,b)=>({k:'long',a,b,t:'Раздели столбиком в тетради и впиши ответ',Q:a/b,F:1});
-const W=[
-{id:'mul',n:'Шахта умножения',es:'Multiplicación',em:'⛏️',q:[M(32,3,'3 кирки по 32 Robux. Сколько Robux всего?'),M(27,3,'3 скина по 27 Robux. Сколько Robux всего?'),M(18,4,'4 меча по 18 Robux. Сколько Robux всего?'),M(56,4,'4 плаща по 56 Robux. Сколько Robux всего?'),M(126,3,'3 сундука по 126 Robux. Сколько Robux всего?')]},
-{id:'div',n:'Деревня: делим поровну',es:'División y resto',em:'🏘️',q:[D(12,4,'12 блоков на 4 игроков поровну. По сколько у каждого?'),D(24,6,'24 Robux на 6 друзей поровну. По сколько у каждого?'),D(35,7,'35 алмазов на 7 игроков поровну. По сколько у каждого?'),R(17,5,'У тебя 17 Robux, скин стоит 5. Сколько скинов и сколько Robux останется?'),R(23,4,'23 блока на 4 сундука поровну. По сколько в сундуке и сколько останется?'),R(31,7,'31 Robux, предмет стоит 7. Сколько предметов и сколько останется?')]},
-{id:'long',n:'Замок: деление столбиком',es:'División larga',em:'🏰',q:[L(84,4),L(75,5),L(68,2),L(90,6),L(84,7)]}
-];
-const TAG={mul:'multiplicar = умножать',div:'dividir = делить · repartir = раздавать поровну',rem:'el cociente = частное · el resto = остаток',long:'dividir = делить · la división larga = деление столбиком'};
-const OK=[['¡Correcto!','Верно!'],['¡Excelente!','Отлично!'],['¡Muy bien!','Очень хорошо!'],['¡Genial!','Здорово!']];
-let best={};try{best=JSON.parse(localStorage.getItem('rxbest')||'{}')}catch(e){}
-const S={scr:'home',w:0,i:0,pts:0,tries:0,st:'ask',v:['',''],act:0,say:'Привет! Выбери мир и начинай добычу Robux!',total:0};
-const app=document.getElementById('app');
-function mulH(a,b){const d=String(a).split('').reverse();let c=0;return d.map((x,i)=>{const p=x*b+c,last=i==d.length-1;const s=x+' × '+b+(c?' + '+c:'')+' = '+p+': '+(last?'пишем '+p:'пишем '+p%10+', '+Math.floor(p/10)+' несём');c=Math.floor(p/10);return s}).join('. ')}
-function divH(a,b){const d=String(a).split('').map(Number);let r=0,st=false,o=[];d.forEach((x,i)=>{const c=r*10+x;if(!st&&c<b&&i<d.length-1){o.push(c+' меньше '+b+' — берём следующую цифру');r=c;return}st=true;const q=Math.floor(c/b);o.push(c+' ÷ '+b+' = '+q+', '+q+' × '+b+' = '+q*b+', '+c+' − '+q*b+' = '+(c-q*b));r=c-q*b});return o.join('. ')}
-function hint(q){if(q.k=='mul')return mulH(q.a,q.b);if(q.k=='div')return 'Вспомни таблицу умножения: '+q.b+' × ? = '+q.a;if(q.k=='rem')return 'Ищем в таблице: '+q.b+' × '+q.Q+' = '+q.b*q.Q+' (не больше '+q.a+'). Остаток: '+q.a+' − '+q.b*q.Q+' = '+q.r;return divH(q.a,q.b)}
-function ansTxt(q){return q.k=='rem'?q.Q+' (ост. '+q.r+')':String(q.Q)}
-function start(w){Object.assign(S,{scr:'play',w:w,i:0,pts:0,total:0,tries:0,st:'ask',v:['',''],act:0,say:'Ты справишься! Ошибки — это тренировка.'})}
-function check(){const q=W[S.w].q[S.i];const exp=q.F==2?[q.Q,q.r]:[q.Q];if(exp.some((e,k)=>S.v[k]===''))return;const good=exp.every((e,k)=>Number(S.v[k])===e);if(good){const g=S.tries==0?10:5;S.pts+=g;S.total+=g;S.st='ok';S.ok=OK[Math.floor(Math.random()*OK.length)];S.say=S.ok[0]+' '+S.ok[1]}else{S.tries++;if(S.tries>=2){S.st='show';S.say='Смотри, как решается, — и идём дальше!'}else{S.st='hint';S.v=['',''];S.act=0;S.say='Ничего страшного! Ошибка — тоже шаг. Прочитай подсказку.'}}draw()}
-function next(){const w=W[S.w];if(S.i>=w.q.length-1){const mx=w.q.length*10,s=S.pts>=mx*.8?3:S.pts>=mx*.5?2:1;if(s>(best[w.id]||0)){best[w.id]=s;try{localStorage.setItem('rxbest',JSON.stringify(best))}catch(e){}}S.scr='end';S.stars=s}else{S.i++;S.tries=0;S.st='ask';S.v=['',''];S.act=0;S.say='Следующий уровень! Давай!'}draw()}
-function press(d){if(S.st=='ok'||S.st=='show'||S.scr!='play')return;const q=W[S.w].q[S.i];if(String(S.v[S.act]).length<4)S.v[S.act]+=d;draw()}
-function back(){if(S.st=='ok'||S.st=='show')return;S.v[S.act]=S.v[S.act].slice(0,-1);draw()}
-const av='<div class="av"><div class="h"><i></i><i></i></div><div class="b"></div><div class="l"><i></i><i></i></div></div>';
-function draw(){document.getElementById('pts').textContent='🪙 '+S.total+' Robux';
-if(S.scr=='home'){app.innerHTML='<div class="say">'+av+'<div class="bubble">'+S.say+'</div></div><h1>Шахта Robux</h1><p class="es">Multiplicación y división</p><div class="worlds">'+W.map((w,k)=>'<button class="card world" data-a="w" data-k="'+k+'"><span class="em">'+w.em+'</span><span><b>'+w.n+'</b><span class="es">'+w.es+'</span></span><span class="stars">'+('⭐'.repeat(best[w.id]||0)||'☆☆☆')+'</span></button>').join('')+'</div><div class="row"><button class="btn" data-a="voc">Vocabulario · Словарик</button></div>';return}
-if(S.scr=='voc'){const T=[['multiplicar','умножать'],['dividir','делить'],['repartir','раздавать поровну'],['el producto','результат умножения'],['el cociente','результат деления'],['el resto','остаток'],['¡Muy bien!','Очень хорошо!']];app.innerHTML='<div class="card"><h2>Vocabulario · Словарик</h2><div class="glos">'+T.map(t=>'<div><b class="es">'+t[0]+'</b><span>'+t[1]+'</span></div>').join('')+'</div><div class="row"><button class="btn g" data-a="home">Назад в меню</button></div></div>';return}
-if(S.scr=='end'){const w=W[S.w];app.innerHTML='<div class="card q pop"><h1>'+'⭐'.repeat(S.stars)+'</h1><h2>¡Felicidades! Поздравляю!</h2><p class="story">Мир «'+w.n+'» пройден. Ты собрала '+S.pts+' Robux из '+w.q.length*10+'.</p><div class="row"><button class="btn g" data-a="w" data-k="'+S.w+'">Играть ещё раз</button><button class="btn" data-a="home">В меню</button></div></div>';return}
-const w=W[S.w],q=w.q[S.i],done=S.st=='ok'||S.st=='show';
-const prog='<div class="prog">'+w.q.map((x,k)=>'<i class="'+(k<S.i||(k==S.i&&done)?'d':k==S.i?'c':'')+'"></i>').join('')+'</div>';
-let vis='';if(q.k=='mul')vis='<div class="col"><div>'+q.a+'</div><div>× '+q.b+'</div><hr><div>?</div></div>';else{vis='<div class="big">'+q.a+' ÷ '+q.b+' = ?</div>';if(q.k!='long'&&q.a<=48)vis+='<div class="blks">'+'<i></i>'.repeat(q.a)+'</div>'}
-const lab=q.F==2?['cociente · частное','resto · остаток']:['ответ'];
-const fl='<div class="fl">'+lab.map((l,k)=>'<div class="fw"><button class="f'+(S.act==k&&!done?' on':'')+'" data-a="f" data-k="'+k+'">'+(S.v[k]===''?'':S.v[k])+'</button><span class="mute">'+l+'</span></div>').join('')+'</div>';
-let msg='';if(S.st=='hint')msg='<div class="msg bad"><b>Почти! Подсказка:</b><br>'+hint(q)+'</div>';if(S.st=='ok')msg='<div class="msg ok pop"><b>'+S.ok[0]+' '+S.ok[1]+'</b> Ответ: '+ansTxt(q)+(S.tries==0?' · +10 Robux':' · +5 Robux')+'</div>';if(S.st=='show')msg='<div class="msg bad"><b>Ответ: '+ansTxt(q)+'</b><br>'+hint(q)+'</div>';
-const pad=done?'<div class="row"><button class="btn g" data-a="nx" style="min-width:260px">Дальше ▶</button></div>':'<div class="pad">'+[1,2,3,4,5,6,7,8,9].map(n=>'<button class="btn" data-a="d" data-k="'+n+'">'+n+'</button>').join('')+'<button class="btn s" data-a="bk">⌫</button><button class="btn" data-a="d" data-k="0">0</button><button class="btn g" data-a="ok">OK</button></div>';
-app.innerHTML='<div class="say">'+av+'<div class="bubble">'+S.say+'</div></div><h2>'+w.em+' '+w.n+' <span class="es" style="font-size:22px">'+w.es+'</span></h2>'+prog+'<div class="card q"><span class="tag">'+TAG[q.k]+'</span><p class="story">'+q.t+'</p>'+vis+fl+msg+pad+'</div>'}
-app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,k=Number(b.dataset.k);if(a=='w'){start(k);draw()}else if(a=='d')press(k);else if(a=='bk')back();else if(a=='ok')check();else if(a=='f'){S.act=k;draw()}else if(a=='nx')next();else if(a=='voc'){S.scr='voc';draw()}else if(a=='home'){S.scr='home';draw()}});
-document.querySelector('[data-a="home"]').addEventListener('click',()=>{S.scr='home';S.say='Выбери мир и начинай добычу Robux!';draw()});
-document.addEventListener('keydown',e=>{if(S.scr!='play')return;if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key=='Backspace')back();else if(e.key=='Enter'){S.st=='ok'||S.st=='show'?next():check()}});
-draw();
-</script>
-</body>
-</html>
+const L=[
+{e:"🖼️",t:"Рамка для фото",q:"Дан параллелограмм ABCD с диагональю AC. Докажи, что △ABC ≅ △CDA.",p:"△ABC ≅ △CDA",
+ P:{A:[0,0],B:[4,0],C:[5.2,2.4],D:[1.2,2.4]},S:["AB","BC","CD","DA","AC"],tr:["ABC","CDA"],
+ ok:["AB = CD (противоположные стороны)","BC = DA (противоположные стороны)","AC — общая сторона"],
+ no:["AB = BC (соседние стороны)","∠B = 90°","AC ⊥ BD"],c:"ССС"},
+{e:"⛺",t:"Палатка",q:"Палатка ABC равнобедренная (AC = BC), M — середина основания AB. Докажи, что △AMC ≅ △BMC.",p:"△AMC ≅ △BMC",
+ P:{A:[0,0],B:[5,0],C:[2.5,3.4],M:[2.5,0]},S:["AB","BC","CA","CM"],tr:["AMC","BMC"],
+ T:[["AC",1],["BC",1],["AM",2],["MB",2]],lab:{M:[0,16]},
+ ok:["AC = BC (треугольник равнобедренный)","AM = BM (M — середина AB)","CM — общая сторона"],
+ no:["∠A = 90°","CM = AB","∠ACM = 60°"],c:"ССС"},
+{e:"✂️",t:"Ножницы",q:"Отрезки AB и CD пересекаются в точке O — середине каждого. Докажи, что △AOC ≅ △BOD.",p:"△AOC ≅ △BOD",
+ P:{A:[0,.4],B:[5,2.6],C:[.6,3],D:[4.4,0],O:[2.5,1.5]},S:["AB","CD","AC","BD"],tr:["AOC","BOD"],
+ T:[["AO",1],["OB",1],["CO",2],["OD",2]],lab:{O:[7,17]},
+ ok:["AO = BO (O — середина AB)","CO = DO (O — середина CD)","∠AOC = ∠BOD (вертикальные)"],
+ no:["AC = BD","∠AOC = ∠AOD","AB ⊥ CD"],c:"САС"},
+{e:"💎",t:"Бриллиант",q:"ABCD — ромб, O — точка пересечения диагоналей. Докажи, что △AOB ≅ △COB.",p:"△AOB ≅ △COB",
+ P:{A:[0,2],B:[3,0],C:[6,2],D:[3,4],O:[3,2]},S:["AB","BC","CD","DA","AC","BD"],tr:["AOB","COB"],lab:{O:[11,-8]},
+ ok:["AB = CB (стороны ромба)","AO = CO (диагонали делятся пополам)","BO — общая сторона"],
+ no:["AO = BO","AC = BD","∠A = ∠B"],c:"ССС"},
+{e:"🧩",t:"Плитка",q:"ABCD — квадрат, E лежит на AB, F — на BC, причём AE = BF. Докажи, что △DAE ≅ △ABF.",p:"△DAE ≅ △ABF",
+ P:{A:[0,0],B:[4,0],C:[4,4],D:[0,4],E:[1.5,0],F:[4,1.5]},S:["AB","BC","CD","DA","DE","AF"],tr:["DAE","ABF"],
+ T:[["AE",1],["BF",1]],R:["A:B:D","B:C:A"],
+ ok:["DA = AB (стороны квадрата)","AE = BF (по условию)","∠DAE = ∠ABF = 90°"],
+ no:["DE = AF (по условию)","AE = AD","∠ADE = 45°"],c:"САС"},
+{e:"🎄",t:"Ёлочка",q:"В треугольнике ABC отрезок CD — биссектриса угла C и перпендикулярен AB. Докажи, что △ACD ≅ △BCD.",p:"△ACD ≅ △BCD",
+ P:{A:[0,0],B:[6,0],C:[3,4],D:[3,0]},S:["AB","BC","CA","CD"],tr:["ACD","BCD"],R:["D:A:C"],A:["C:A:D","C:D:B"],
+ ok:["∠ACD = ∠BCD (CD — биссектриса)","CD — общая сторона","∠ADC = ∠BDC = 90°"],
+ no:["AD = BD (по условию)","AC = BC (по условию)","∠A = ∠B (по условию)"],c:"УСУ"},
+{e:"🪟",t:"Окно",q:"O — центр параллелограмма ABCD. Прямая через O пересекает AB в M и CD в N. Докажи, что △AOM ≅ △CON.",p:"△AOM ≅ △CON",
+ P:{A:[0,0],B:[4,0],C:[5.2,2.4],D:[1.2,2.4],O:[2.6,1.2],M:[1.4,0],N:[3.8,2.4]},S:["AB","BC","CD","DA","AC","BD","MN"],tr:["AOM","CON"],lab:{O:[8,17]},
+ ok:["AO = CO (диагонали делятся пополам)","∠AOM = ∠CON (вертикальные)","∠OAM = ∠OCN (накрест лежащие, AB ∥ CD)"],
+ no:["OM = ON (по условию)","AM = CN","∠AMO = 90°"],c:"УСУ"},
+{e:"🪁",t:"Воздушный змей",q:"M — середина BC. На луче AM отложен отрезок MD = AM. Докажи, что △ABM ≅ △DCM.",p:"△ABM ≅ △DCM",
+ P:{A:[.5,2.6],B:[0,0],C:[5.6,0],M:[2.8,0],D:[5.2,-2.6]},S:["AB","BC","CA","AD","CD"],tr:["ABM","DCM"],
+ T:[["BM",1],["MC",1],["AM",2],["MD",2]],lab:{M:[-9,15]},
+ ok:["BM = CM (M — середина BC)","AM = DM (по построению)","∠AMB = ∠DMC (вертикальные)"],
+ no:["AB = AC","∠BAM = ∠CDM (по условию)","AD ⊥ BC"],c:"САС"}];
+const MC=[["🖼️","Рамка в доме"],["🏠","Крыша дома"],["⛏️","Кирки крест-накрест"],["💎","Алмазная руда"],["🧱","Каменный блок"],["🌲","Ель в тайге"],["🌀","Портал в Нижний мир"],["🦋","Полёт на элитрах"]];
+L.forEach((l,i)=>{l.e=MC[i][0];l.t=MC[i][1]});
+const BADGE=["🪓","⛏️","⚒️","🗡️","🏹","🛡️","💎","🐉"];
+const CR=[["ССС","три стороны"],["САС","две стороны и угол между ними"],["УСУ","сторона и два угла при ней"]];
+const RANKS=[[0,"Новичок","🌱"],[50,"Шахтёр","⛏️"],[110,"Кузнец","🛡️"],[170,"Победитель Дракона","🐉"]];
+let S={done:{},xp:0},G=null;
+try{const r=localStorage.getItem("gq1");if(r)S=JSON.parse(r)}catch(e){}
+const save=()=>{try{localStorage.setItem("gq1",JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function fig(l){
+ const ks=Object.keys(l.P),xs=ks.map(k=>l.P[k][0]),ys=ks.map(k=>l.P[k][1]);
+ const W=300,H=190,mx=Math.min(...xs),Mx=Math.max(...xs),my=Math.min(...ys),My=Math.max(...ys);
+ const s=Math.min((W-76)/(Mx-mx||1),(H-56)/(My-my||1));
+ const ox=(W-(Mx-mx)*s)/2-mx*s,oy=(H-(My-my)*s)/2-my*s,T={};
+ ks.forEach(k=>T[k]=[l.P[k][0]*s+ox,H-(l.P[k][1]*s+oy)]);
+ const cx=ks.reduce((a,k)=>a+T[k][0],0)/ks.length,cy=ks.reduce((a,k)=>a+T[k][1],0)/ks.length;
+ const u=(a,b)=>{const d=[b[0]-a[0],b[1]-a[1]],n=Math.hypot(...d)||1;return[d[0]/n,d[1]/n]};
+ let o="";
+ l.tr.forEach((t,i)=>o+=`<polygon points="${[...t].map(k=>T[k].join(",")).join(" ")}" fill="var(--t${i+1})" opacity=".85"/>`);
+ l.S.forEach(g=>o+=`<line x1="${T[g[0]][0]}" y1="${T[g[0]][1]}" x2="${T[g[1]][0]}" y2="${T[g[1]][1]}" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>`);
+ (l.T||[]).forEach(([g,n])=>{const a=T[g[0]],b=T[g[1]],d=u(a,b),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+  for(let i=0;i<n;i++){const q=(i-(n-1)/2)*4.5,c=[m[0]+d[0]*q,m[1]+d[1]*q];
+   o+=`<line x1="${c[0]+d[1]*6}" y1="${c[1]-d[0]*6}" x2="${c[0]-d[1]*6}" y2="${c[1]+d[0]*6}" stroke="var(--ink)" stroke-width="2"/>`}});
+ (l.R||[]).forEach(r=>{const[v,a,b]=r.split(":"),V=T[v],d1=u(V,T[a]),d2=u(V,T[b]),k=9,
+  p1=[V[0]+d1[0]*k,V[1]+d1[1]*k],p2=[V[0]+d2[0]*k,V[1]+d2[1]*k],m=[p1[0]+d2[0]*k,p1[1]+d2[1]*k];
+  o+=`<path d="M${p1}L${m}L${p2}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`});
+ (l.A||[]).forEach(r=>{const[v,a,b]=r.split(":"),V=T[v],d1=u(V,T[a]),d2=u(V,T[b]),k=24,sw=(d1[0]*d2[1]-d1[1]*d2[0])>0?1:0;
+  o+=`<path d="M${V[0]+d1[0]*k},${V[1]+d1[1]*k}A${k},${k} 0 0 ${sw} ${V[0]+d2[0]*k},${V[1]+d2[1]*k}" fill="none" stroke="var(--pk)" stroke-width="3"/>`});
+ ks.forEach(k=>{const p=T[k],d=u([cx,cy],p),f=(l.lab||{})[k]||[d[0]*15,d[1]*15];
+  o+=`<text x="${p[0]+f[0]}" y="${p[1]+f[1]+5}" text-anchor="middle" font-size="17" font-style="italic" font-weight="700" fill="var(--ink)">${k}</text>`});
+ return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Чертёж">${o}</svg>`}
+
+function rank(){let r=RANKS[0];RANKS.forEach(x=>{if(S.xp>=x[0])r=x});return r}
+function home(){
+ G=null;const r=rank(),n=RANKS.find(x=>x[0]>S.xp),pct=n?Math.round((S.xp-r[0])/(n[0]-r[0])*100):100,cnt=Object.keys(S.done).length;
+ let h=`<div class="top"><h1>⛏️ Шахта подударности</h1><div>${r[2]} ${r[1]} · ⚡ ${S.xp} XP · пройдено ${cnt}/${L.length}</div>
+ <div class="bar"><i style="width:${pct}%"></i></div><small>${n?`До ранга «${n[1]}»: ${n[0]-S.xp} XP`:"Максимальный ранг!"}</small></div>
+ <p style="color:var(--mut);margin:0 0 12px">Спустись в шахту: на каждом уровне собери доказательство из верных равенств, выбери признак подударности и добудь алмазы и значок.</p><div class="grid">`;
+ L.forEach((l,i)=>{const ok=i==0||S.done[i-1],st=S.done[i];
+  h+=`<button class="lv" ${ok?"":"disabled"} onclick="play(${i})"><b>${ok?(st?BADGE[i]:l.e):"🔒"}</b>Уровень ${i+1}<span>${l.t}</span><span>${st?"💎".repeat(st):ok?"ещё не пройден":""}</span></button>`});
+ $("#app").innerHTML=h+`</div><div class="row"><button class="btn g" onclick="rst(this)">Начать заново</button></div>`}
+let rc=0;function rst(b){if(!rc){rc=1;b.textContent="Нажми ещё раз, чтобы сбросить";return}rc=0;S={done:{},xp:0};save();home()}
+
+function play(i){const l=L[i];G={i,m:0,step:1,sel:new Set(),bad:[],msg:"",it:shuf(l.ok.map(t=>[t,1]).concat(l.no.map(t=>[t,0])))};draw()}
+function draw(){
+ const l=L[G.i],s2=G.step>1;
+ const chips=G.it.map((x,k)=>`<button class="chip ${G.sel.has(k)?"on":""} ${s2&&x[1]?"ok":""} ${G.bad.includes(k)?"bad":""}" ${s2?"disabled":""} onclick="tog(${k})">${x[0]}</button>`).join("");
+ const step=s2?`<div class="card"><b>Шаг 2.</b> Какой признак подударности подходит?<div class="row">${CR.map(c=>`<button class="crit" onclick="pick('${c[0]}')"><b>${c[0]}</b><span>${c[1]}</span></button>`).join("")}</div></div>`:"";
+ $("#app").innerHTML=`<button class="back" onclick="home()">← К карте</button>
+ <div class="card"><div class="scene">${l.e} Уровень ${G.i+1} · ${l.t}</div><div>${l.q}</div>${fig(l)}</div>
+ <div class="card"><b>Шаг 1.</b> Выбери три верных равенства для доказательства.<div class="chips">${chips}</div>
+ ${s2?"":`<div class="row"><button class="btn" onclick="chk()" ${G.sel.size?"":"disabled"}>Проверить</button></div>`}
+ <div class="msg">${G.msg}</div></div>${step}`}
+function tog(k){G.bad=[];G.sel.has(k)?G.sel.delete(k):G.sel.add(k);draw()}
+function chk(){
+ const wrong=[...G.sel].filter(k=>!G.it[k][1]),miss=G.it.filter((x,k)=>x[1]&&!G.sel.has(k)).length;
+ if(!wrong.length&&!miss){G.step=2;G.msg="Верно! Все три равенства на месте.";boom(10)}
+ else{G.m++;G.bad=wrong;wrong.forEach(k=>G.sel.delete(k));G.msg=`Пока не всё: лишних — ${wrong.length}, не хватает — ${miss}. Лишние убраны, попробуй ещё.`}
+ draw()}
+function pick(c){const l=L[G.i];
+ if(c==l.c)return fin();
+ G.m++;G.msg="Не тот признак. Посмотри, что именно у тебя равно: стороны или углы и в каком порядке.";draw()}
+function fin(){
+ const i=G.i,l=L[i],st=Math.max(1,3-G.m),old=S.done[i]||0;
+ const gain=old?Math.max(0,st-old)*10:10+st*10;
+ S.done[i]=Math.max(st,old);S.xp+=gain;save();boom(34);
+ const all=Object.keys(S.done).length==L.length;
+ $("#ov").innerHTML=`<div class="ov"><div class="modal"><div class="big">${BADGE[i]}</div><h2 style="margin:6px 0">${all&&i==L.length-1?"Ты победила Дракона Края!":"Достижение получено!"}</h2>
+ <div class="st">${"💎".repeat(st)}${"◇".repeat(3-st)}</div>
+ <p><b>${l.p}</b> по признаку <b>${l.c}</b></p><p>⚡ +${gain} XP · ${rank()[2]} ${rank()[1]}</p>
+ <div class="row" style="justify-content:center">${i<L.length-1?`<button class="btn" onclick="nxt(${i+1})">Дальше ▶</button>`:""}<button class="btn g" onclick="cl();home()">На карту</button></div></div></div>`}
+function cl(){$("#ov").innerHTML=""}
+function nxt(i){cl();play(i)}
+function boom(n){const em=["💎","✨","🟩","⛏️","🧱","💚"];
+ for(let k=0;k<n;k++){const s=document.createElement("span");s.className="conf";s.textContent=em[k%em.length];
+  s.style.left=Math.random()*100+"vw";s.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),3200)}}
+home();
+</script></body></html>
