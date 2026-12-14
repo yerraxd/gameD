@@ -1,183 +1,412 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8">
+<html lang="ru">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Геометрический квест</title>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-<meta name="claude:search" content="Игра-квест по геометрии для школьницы: доказать подударность (равенство) треугольников по признакам ССС, САС и УСУ. Тема Майнкрафт: шахта, алмазы, кирки, пиксельные блоки. Восемь уровней с чертежами, алмазы-звёзды, опыт, ранги и значки-награды. Похоже на обучающий тренажёр или викторину.">
+<meta name="theme-color" content="#101a3c">
+<title>Obby Маши — Roblox Geometry Quest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900;1000&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f3ff;--card:#fff;--ink:#241b3a;--mut:#6b6485;--pri:#7c4dff;--pk:#ff6fb1;--ok:#22a06b;--bad:#e5484d;--line:#ddd4f5;--t1:#ffd6e8;--t2:#cfe3ff;--okb:#d9f5e8;--badb:#fde0e1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17132a;--card:#241d3d;--ink:#f1ecff;--mut:#a79fc4;--line:#3a3160;--t1:#7a2f55;--t2:#2f4d80;--okb:#16452f;--badb:#5a2227}}
-:root[data-theme="dark"]{--bg:#17132a;--card:#241d3d;--ink:#f1ecff;--mut:#a79fc4;--line:#3a3160;--t1:#7a2f55;--t2:#2f4d80;--okb:#16452f;--badb:#5a2227}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{
+  --bg:#0b1230;--bg2:#101b40;--panel:#18254d;--panel2:#1e2e5e;
+  --ink:#fff;--muted:#aab8df;--line:rgba(255,255,255,.11);
+  --cyan:#50e1ff;--blue:#438cff;--purple:#9274ff;--pink:#ff70b7;
+  --green:#45e6a2;--yellow:#ffd65c;--red:#ff657f;
+  --shadow:0 18px 45px rgba(2,7,25,.36);--radius:24px;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-#app{max-width:760px;margin:0 auto;padding:16px}
-h1{font-size:24px;margin:0}
-.top{background:linear-gradient(135deg,var(--pri),var(--pk));color:#fff;border-radius:20px;padding:16px 18px;margin-bottom:14px}
-.top small{opacity:.9}
-.bar{height:10px;background:rgba(255,255,255,.3);border-radius:9px;margin-top:10px;overflow:hidden}
-.bar i{display:block;height:100%;background:#fff;border-radius:9px;transition:width .6s}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.lv{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px;text-align:center;cursor:pointer;font:inherit;color:inherit}
-.lv:hover:not(:disabled){border-color:var(--pri);transform:translateY(-2px)}
-.lv:disabled{opacity:.45;cursor:default}
-.lv b{display:block;font-size:30px;line-height:1.2}
-.lv span{display:block;font-size:13px;color:var(--mut)}
-.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
-.scene{font-size:13px;color:var(--mut);margin-bottom:4px}
-svg{width:100%;max-width:420px;display:block;margin:6px auto;overflow:visible}
-.chips{display:grid;gap:8px;margin-top:8px}
-.chip{font:inherit;color:inherit;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer}
-.chip.on{border-color:var(--pri);background:var(--t2)}
-.chip.ok{border-color:var(--ok);background:var(--okb)}
-.chip.bad{border-color:var(--bad);background:var(--badb);animation:sh .4s}
-.btn{font:inherit;font-weight:700;border:0;border-radius:14px;padding:12px 18px;background:var(--pri);color:#fff;cursor:pointer}
-.btn.g{background:var(--card);color:var(--ink);border:2px solid var(--line)}
-.btn:disabled{opacity:.4}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.crit{flex:1;min-width:110px;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:10px;font:inherit;cursor:pointer;text-align:center}
-.crit b{display:block;font-size:20px}.crit span{font-size:12px;color:var(--mut)}
-.msg{margin-top:8px;font-size:14px;color:var(--mut)}
-.ov{position:fixed;inset:0;background:rgba(20,10,40,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
-.modal{background:var(--card);border-radius:24px;padding:22px;max-width:380px;width:100%;text-align:center}
-.modal .big{font-size:54px;line-height:1.1}
-.st{font-size:34px;letter-spacing:4px}
-.conf{position:fixed;top:-30px;font-size:26px;pointer-events:none;z-index:9;animation:fall 2.2s linear forwards}
-@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.8}}
-@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-.back{background:none;border:0;font:inherit;color:var(--pri);cursor:pointer;padding:0 0 8px;font-weight:700}
-:root{--bg:#8ec5ff;--card:#c6c6c6;--blk:#e6e6e6;--ink:#1f1f1f;--mut:#3d3d3d;--line:#373737;--pri:#3f8a22;--pk:#d63b2f;--ok:#2e7d32;--bad:#c62828;--t1:#f6c453;--t2:#6fe3e1;--okb:#b9ecaa;--badb:#f4b0aa}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1b2f;--card:#3a3a3a;--blk:#2b2b2b;--ink:#f2f2f2;--mut:#c4c4c4;--line:#0f0f0f;--pri:#3f8a22;--pk:#ff5a4d;--ok:#6fcf3d;--bad:#ff6b5e;--t1:#9c7a1c;--t2:#1f8f94;--okb:#24521f;--badb:#5e2420}}
-:root[data-theme="dark"]{--bg:#1b1b2f;--card:#3a3a3a;--blk:#2b2b2b;--ink:#f2f2f2;--mut:#c4c4c4;--line:#0f0f0f;--pri:#3f8a22;--pk:#ff5a4d;--ok:#6fcf3d;--bad:#ff6b5e;--t1:#9c7a1c;--t2:#1f8f94;--okb:#24521f;--badb:#5e2420}
-body{background-color:var(--bg);background-image:conic-gradient(rgba(0,0,0,.06) 25%,transparent 0 50%,rgba(0,0,0,.06) 0 75%,transparent 0);background-size:48px 48px}
-.card,.lv,.modal,.top,.chip,.crit,.btn,.bar,.bar i{border-radius:0}
-.card,.lv,.modal,.top{border:4px solid var(--line);box-shadow:inset -4px -4px 0 rgba(0,0,0,.25),inset 4px 4px 0 rgba(255,255,255,.3)}
-.chip,.crit,.btn{border:3px solid var(--line);box-shadow:inset -3px -3px 0 rgba(0,0,0,.25),inset 3px 3px 0 rgba(255,255,255,.3)}
-.chip,.crit{background:var(--blk)}
-.lv:hover:not(:disabled){transform:none;border-color:#fff}
-.top{background:linear-gradient(#5db33a 0 14px,#7a4a21 14px);padding-top:30px;color:#fff}
-.top .bar{background:#1b1b1b;border:2px solid #000}
-.bar i{background:#7cfc00}
-h1,h2,.btn,.crit b{font-family:"Press Start 2P",monospace}
-h1{font-size:16px;line-height:1.5}h2{font-size:13px;line-height:1.6}.btn{font-size:10px;line-height:1.6}.crit b{font-size:14px}
-.back{color:#fff;text-shadow:1px 1px 0 #000}
-</style></head>
-<body><div id="app"></div><div id="ov"></div>
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;min-height:100vh;color:var(--ink);font:700 16px/1.45 Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;background:
+  radial-gradient(ellipse at 12% 0%,rgba(68,119,255,.2),transparent 35%),
+  radial-gradient(ellipse at 88% 12%,rgba(157,90,255,.16),transparent 32%),
+  linear-gradient(155deg,#0b1230 0%,#101a3c 48%,#0b1230 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:radial-gradient(rgba(255,255,255,.32) 1px,transparent 1px);background-size:27px 27px;mask-image:linear-gradient(to bottom,black,transparent 80%)}
+button{font:inherit}button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+#app{position:relative;z-index:1;width:min(1200px,100%);margin:0 auto;padding:18px 24px 48px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;padding:10px 4px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.brand-cube{position:relative;width:42px;height:42px;transform:rotate(-8deg);border-radius:12px;background:linear-gradient(145deg,#61eaff,#3983ff);box-shadow:0 7px 0 #1e55b7,0 12px 22px rgba(49,143,255,.25);display:grid;place-items:center;font-size:24px}
+.brand-cube:after{content:"";position:absolute;right:-5px;top:5px;width:10px;height:31px;transform:skewY(-35deg);border-radius:0 5px 5px 0;background:#2463c9;z-index:-1}
+.brand-name{font-size:17px;font-weight:1000;letter-spacing:.04em;line-height:1.05}
+.brand-sub{font-size:10px;letter-spacing:.2em;color:#8fa4df;font-weight:900;margin-top:4px}
+.top-right{display:flex;align-items:center;gap:10px}
+.currency,.rank-pill{display:flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(27,43,89,.78);box-shadow:0 6px 20px rgba(0,0,0,.12);font-size:14px;font-weight:1000}
+.coin{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;background:linear-gradient(145deg,#ffe77a,#ffae27);color:#8b5300;font-size:12px;box-shadow:0 3px 0 #bd7820;transform:rotate(7deg)}
+.rank-pill .rank-emoji{font-size:19px}
+.mini-avatar{width:36px;height:36px;border-radius:12px;background:linear-gradient(145deg,#5cddff,#4f8cff);display:grid;place-items:center;border:2px solid rgba(255,255,255,.55);font-size:19px;box-shadow:0 4px 0 #2458a6}
+.hero{display:grid;grid-template-columns:1fr 1.04fr;gap:24px;align-items:stretch;margin-bottom:28px}
+.hero-copy{padding:28px 6px 24px 4px;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;width:max-content;padding:7px 12px;border-radius:9px;background:rgba(80,225,255,.12);border:1px solid rgba(80,225,255,.25);color:var(--cyan);font-size:11px;font-weight:1000;letter-spacing:.13em;text-transform:uppercase}
+.eyebrow-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+h1{margin:16px 0 8px;font-size:clamp(38px,5vw,64px);line-height:.98;font-weight:1000;letter-spacing:-.045em;text-shadow:0 5px 0 rgba(0,0,0,.18)}
+h1 span{display:block;color:var(--cyan);text-shadow:0 4px 0 #2269ae,0 8px 22px rgba(80,225,255,.13)}
+.hero-desc{max-width:500px;color:#bac8ed;font-size:16px;line-height:1.65;margin:10px 0 19px;font-weight:700}
+.hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:12px 20px;border:0;border-radius:14px;cursor:pointer;color:#fff;font-size:14px;font-weight:1000;letter-spacing:.01em;transition:transform .16s,filter .16s,box-shadow .16s;box-shadow:0 5px 0 rgba(0,0,0,.24),0 10px 22px rgba(0,0,0,.15)}
+.btn:hover:not(:disabled){transform:translateY(-3px);filter:brightness(1.08)}.btn:active:not(:disabled){transform:translateY(1px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.btn-primary{background:linear-gradient(180deg,#62e9ff,#299cff);box-shadow:0 5px 0 #1762b5,0 12px 25px rgba(45,160,255,.24)}
+.btn-green{background:linear-gradient(180deg,#5cf0b0,#20bf85);box-shadow:0 5px 0 #11845a,0 12px 25px rgba(32,191,133,.18)}
+.btn-purple{background:linear-gradient(180deg,#b292ff,#805bfa);box-shadow:0 5px 0 #5133b0}
+.btn-ghost{background:rgba(255,255,255,.08);border:1px solid var(--line);box-shadow:0 4px 0 rgba(0,0,0,.17)}
+.hero-note{margin-top:17px;color:#8295ce;font-size:12px;font-weight:800}
+.world-scene{position:relative;min-height:330px;overflow:hidden;border-radius:30px;border:1px solid rgba(255,255,255,.15);background:linear-gradient(180deg,#293e82 0%,#4269b7 45%,#73c5e9 100%);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.2);isolation:isolate}
+.world-scene:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,22,55,.08),transparent 55%,rgba(8,28,60,.45));z-index:-1}
+.sun{position:absolute;top:32px;right:12%;width:58px;height:58px;border-radius:50%;background:#fff0a5;box-shadow:0 0 0 12px rgba(255,240,165,.14),0 0 50px rgba(255,240,165,.6)}
+.cloud{position:absolute;height:18px;width:75px;border-radius:30px;background:rgba(255,255,255,.62);filter:drop-shadow(0 5px 5px rgba(20,42,93,.1));animation:drift 13s ease-in-out infinite alternate}
+.cloud:before,.cloud:after{content:"";position:absolute;bottom:5px;border-radius:50%;background:inherit}.cloud:before{width:31px;height:31px;left:12px}.cloud:after{width:24px;height:24px;left:36px}.cloud.c1{top:72px;left:9%;transform:scale(.8)}.cloud.c2{top:115px;right:16%;transform:scale(.58);animation-delay:-4s}.cloud.c3{top:35px;left:45%;transform:scale(.46);animation-delay:-7s}
+@keyframes drift{to{translate:24px -5px}}
+.mountain{position:absolute;bottom:85px;width:180px;height:130px;background:linear-gradient(135deg,#476cb0,#344b87);clip-path:polygon(50% 0,100% 100%,0 100%);opacity:.56}.mountain.m1{left:-30px;transform:scale(1.2)}.mountain.m2{right:-20px;bottom:80px;transform:scale(1.5)}
+.scene-label{position:absolute;top:17px;left:19px;padding:6px 10px;border-radius:8px;background:rgba(11,22,57,.4);border:1px solid rgba(255,255,255,.2);font-size:10px;font-weight:1000;letter-spacing:.15em;color:#e8f4ff}
+.scene-tag{position:absolute;right:18px;top:17px;padding:6px 10px;border-radius:8px;background:rgba(255,215,92,.18);border:1px solid rgba(255,215,92,.5);font-size:10px;font-weight:1000;color:#ffe58b}
+.island{position:absolute;bottom:34px;height:54px;border-radius:8px;background:linear-gradient(180deg,#74e0a3 0 20%,#279a79 20% 100%);box-shadow:0 15px 0 #176d69,0 22px 25px rgba(5,25,55,.32);transform:skewX(-15deg)}
+.island:before{content:"";position:absolute;left:0;right:0;top:-14px;height:16px;border-radius:8px;background:linear-gradient(180deg,#b7ff9f,#55d98c);transform:skewX(28deg)}
+.island.i1{left:12%;width:31%;bottom:52px}.island.i2{left:49%;width:22%;bottom:104px;transform:skewX(-15deg) scale(.84)}.island.i3{right:6%;width:19%;bottom:56px;transform:skewX(-15deg) scale(.9)}
+.block-step{position:absolute;width:44px;height:44px;bottom:105px;left:39%;background:linear-gradient(135deg,#ffdc73,#f4a83a);border-radius:7px;box-shadow:0 8px 0 #b96a25,0 12px 16px rgba(0,0,0,.2);transform:rotate(8deg)}
+.block-step.s2{left:44%;bottom:133px;width:37px;height:37px;background:linear-gradient(135deg,#ff83c2,#c54fff);box-shadow:0 7px 0 #8039ab}
+.block-step.s3{left:75%;bottom:92px;width:26px;height:26px;background:linear-gradient(135deg,#5df2ff,#2789e6);box-shadow:0 6px 0 #205cad}
+.scene-flag{position:absolute;right:15%;bottom:115px;font-size:31px;filter:drop-shadow(0 5px 5px rgba(0,0,0,.25));animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.roblox-avatar{position:absolute;left:19%;bottom:93px;width:70px;height:132px;animation:avatarBob 2.8s ease-in-out infinite;filter:drop-shadow(0 9px 5px rgba(0,0,0,.2))}
+@keyframes avatarBob{50%{transform:translateY(-5px) rotate(-2deg)}}
+.roblox-avatar .head{position:absolute;left:18px;top:0;width:38px;height:38px;border-radius:7px;background:linear-gradient(135deg,#ffe58b,#f8b93f);box-shadow:inset -5px -4px 0 rgba(184,111,22,.18)}
+.roblox-avatar .head:before{content:"••";position:absolute;left:9px;top:7px;color:#273354;font-size:17px;letter-spacing:3px}.roblox-avatar .head:after{content:"";position:absolute;left:14px;top:25px;width:11px;height:5px;border-bottom:2px solid #553827;border-radius:0 0 9px 9px}
+.roblox-avatar .body{position:absolute;left:16px;top:42px;width:42px;height:43px;border-radius:5px;background:linear-gradient(135deg,#46c7ff,#247bdf);box-shadow:inset -6px -4px 0 rgba(10,58,139,.2)}
+.roblox-avatar .arm{position:absolute;top:43px;width:13px;height:39px;border-radius:4px;background:linear-gradient(90deg,#ffdf85,#f7b73e)}.roblox-avatar .arm.l{left:1px;transform:rotate(9deg)}.roblox-avatar .arm.r{right:0;transform:rotate(-13deg)}
+.roblox-avatar .leg{position:absolute;top:87px;width:18px;height:39px;border-radius:4px;background:linear-gradient(90deg,#3d4a7b,#1b294f)}.roblox-avatar .leg.l{left:17px}.roblox-avatar .leg.r{left:39px}
+.roblox-avatar .hat{display:none;position:absolute;z-index:4;left:12px;top:-8px;width:49px;height:13px;background:#f24858;border-radius:9px 9px 3px 3px;box-shadow:0 4px 0 #9c263b}.roblox-avatar.unlock-1 .hat{display:block}
+.scene-coin{position:absolute;color:#ffe57b;text-shadow:0 3px 0 #b7781b,0 0 15px rgba(255,226,97,.5);font-size:25px;animation:coinFloat 2s ease-in-out infinite}.scene-coin.one{left:49%;top:42%}.scene-coin.two{right:13%;top:49%;animation-delay:-.8s}
+@keyframes coinFloat{50%{transform:translateY(-10px) rotate(13deg)}}
+.scene-bottom{position:absolute;left:17px;right:17px;bottom:12px;display:flex;justify-content:space-between;align-items:center;color:rgba(255,255,255,.85);font-size:10px;font-weight:1000;letter-spacing:.12em;text-transform:uppercase}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:32px 0 15px}
+.section-kicker{color:var(--cyan);font-size:10px;font-weight:1000;letter-spacing:.17em;text-transform:uppercase;margin-bottom:5px}
+.section-heading h2{margin:0;font-size:26px;font-weight:1000;letter-spacing:-.025em}
+.section-heading p{color:var(--muted);font-size:12px;margin:0;font-weight:800}
+.progress-summary{display:flex;align-items:center;gap:10px;color:#b5c4ec;font-size:12px;font-weight:1000}
+.progress-track{width:110px;height:9px;border-radius:20px;background:#263660;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.progress-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#54e7ff,#61efa9);box-shadow:0 0 12px rgba(84,231,255,.35);transition:width .4s}
+.level-map{position:relative;padding:20px;border-radius:26px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(30,48,99,.9),rgba(20,32,70,.92));box-shadow:var(--shadow);overflow:hidden}
+.level-map:before{content:"";position:absolute;inset:0;opacity:.11;background-image:linear-gradient(rgba(255,255,255,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.2) 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(135deg,black,transparent 90%);pointer-events:none}
+.level-list{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.level-card{position:relative;min-width:0;text-align:left;color:#fff;border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:15px 14px 13px;min-height:185px;cursor:pointer;overflow:hidden;isolation:isolate;box-shadow:0 7px 0 rgba(5,10,32,.4),0 13px 22px rgba(0,0,0,.17);transition:transform .18s,filter .18s,border-color .18s}
+.level-card:hover:not(:disabled){transform:translateY(-5px) rotate(-.5deg);filter:brightness(1.08);border-color:rgba(255,255,255,.5)}
+.level-card:disabled{cursor:not-allowed;filter:saturate(.5);opacity:.55}
+.level-card:after{content:"";position:absolute;right:-14px;bottom:-32px;width:108px;height:85px;transform:skewY(-24deg) rotate(-8deg);border-radius:12px;background:rgba(255,255,255,.12);box-shadow:0 -9px 0 rgba(255,255,255,.08);z-index:-1}
+.level-card.c1{background:linear-gradient(145deg,#2879c5,#2751a1)}.level-card.c2{background:linear-gradient(145deg,#864fce,#5239a4)}.level-card.c3{background:linear-gradient(145deg,#d45b8c,#963a87)}.level-card.c4{background:linear-gradient(145deg,#c18b39,#846027)}
+.level-card.active{outline:2px solid var(--yellow);outline-offset:3px}
+.level-card .level-num{font-size:10px;letter-spacing:.14em;font-weight:1000;color:rgba(255,255,255,.7)}
+.level-card .level-icon{display:block;font-size:39px;line-height:1.2;margin:10px 0 7px;filter:drop-shadow(0 5px 4px rgba(0,0,0,.18));transition:transform .2s}
+.level-card:hover:not(:disabled) .level-icon{transform:translateY(-4px) rotate(-8deg) scale(1.06)}
+.level-card .level-title{display:block;font-size:14px;font-weight:1000;line-height:1.22;max-width:170px}
+.level-card .level-state{display:block;margin-top:7px;color:rgba(255,255,255,.73);font-size:10px;font-weight:900}
+.level-card .level-stamp{position:absolute;top:12px;right:12px;padding:4px 7px;border-radius:7px;background:rgba(9,18,45,.25);border:1px solid rgba(255,255,255,.18);font-size:9px;font-weight:1000;letter-spacing:.08em}
+.level-card .level-stars{position:absolute;bottom:12px;right:12px;font-size:12px;color:#ffe57c;letter-spacing:1px}
+.map-hint{position:relative;display:flex;align-items:center;gap:9px;margin-top:18px;padding:11px 13px;border-radius:13px;background:rgba(9,17,43,.38);color:#aabbe7;font-size:11px;font-weight:800}
+.map-hint b{color:#fff}
+.below-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.info-panel{border-radius:22px;padding:19px 20px;border:1px solid var(--line);background:rgba(25,39,82,.76);box-shadow:0 10px 30px rgba(0,0,0,.13)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:13px}
+.panel-head h3{margin:0;font-size:15px;font-weight:1000}.panel-tag{font-size:9px;font-weight:1000;letter-spacing:.1em;color:#91a7e2;background:rgba(255,255,255,.07);padding:5px 8px;border-radius:7px}
+.inventory{display:flex;gap:10px;flex-wrap:wrap}
+.inventory-slot{position:relative;width:58px;height:58px;display:grid;place-items:center;border-radius:15px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(145deg,#253967,#19284e);font-size:27px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.inventory-slot.off{filter:grayscale(1);opacity:.3}.inventory-slot:not(.off):after{content:"✓";position:absolute;right:-4px;top:-5px;width:18px;height:18px;display:grid;place-items:center;border-radius:50%;background:var(--green);color:#0a503e;font-size:11px;font-weight:1000;border:2px solid #1a2a52}
+.inventory-label{margin-top:9px;color:#899dcf;font-size:10px;font-weight:800}
+.rank-progress{display:flex;align-items:center;gap:12px}.rank-emblem{width:52px;height:52px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#ffd66d,#f29f32);font-size:27px;box-shadow:0 5px 0 #a96125}.rank-details{flex:1;min-width:0}.rank-name{font-size:14px;font-weight:1000}.rank-next{color:#96a8d8;font-size:10px;font-weight:800;margin-top:2px}.rank-bar{height:7px;border-radius:20px;background:#293b68;overflow:hidden;margin-top:9px}.rank-bar span{display:block;height:100%;background:linear-gradient(90deg,#ffdc6e,#ff9d4b);border-radius:20px}
+.reset-row{display:flex;justify-content:flex-end;margin-top:17px}.reset-btn{border:0;background:transparent;color:#8195cf;font-size:11px;font-weight:900;cursor:pointer;padding:8px 0}.reset-btn:hover{color:#fff}
+/* Game screen */
+.game-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}
+.back-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:#d7e2ff;padding:9px 13px;border-radius:11px;cursor:pointer;font-size:12px;font-weight:1000}
+.back-btn:hover{background:rgba(255,255,255,.13)}
+.game-progress{display:flex;align-items:center;gap:10px;min-width:150px}.game-progress span{font-size:10px;color:#9fb0de;font-weight:1000;white-space:nowrap}.game-progress .progress-track{flex:1;width:100px}
+.game-title-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:15px}
+.game-title-row h1{font-size:clamp(25px,3vw,36px);margin:0;line-height:1.1;letter-spacing:-.03em}.stage-chip{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:9px;background:rgba(80,225,255,.12);border:1px solid rgba(80,225,255,.2);color:var(--cyan);font-size:10px;font-weight:1000;letter-spacing:.08em;white-space:nowrap}
+.game-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:16px;align-items:stretch}
+.mission-panel,.diagram-panel,.answer-panel,.criterion-panel{border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,rgba(29,45,91,.95),rgba(19,31,68,.96));box-shadow:var(--shadow)}
+.mission-panel{padding:20px;display:flex;flex-direction:column;gap:14px}
+.mission-illustration{height:112px;position:relative;border-radius:15px;overflow:hidden;background:linear-gradient(135deg,#315eaa,#6b72ce 55%,#d37bc0)}
+.mission-illustration:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.11) 1px,transparent 1px);background-size:22px 22px}
+.mission-block{position:absolute;width:68px;height:48px;left:calc(50% - 34px);bottom:21px;border-radius:7px;background:linear-gradient(180deg,#6fe5b0 0 24%,#279c83 24%);box-shadow:0 9px 0 #176c68,0 15px 13px rgba(0,0,0,.22);transform:skewX(-14deg)}
+.mission-block:after{content:"";position:absolute;left:0;right:0;top:-9px;height:11px;border-radius:6px;background:#b8ffa2;transform:skewX(25deg)}
+.mission-object{position:absolute;left:calc(50% - 10px);top:17px;font-size:30px;filter:drop-shadow(0 4px 3px rgba(0,0,0,.25));animation:bob 2s ease-in-out infinite}
+.mission-label{position:absolute;top:10px;left:11px;color:white;font-size:9px;font-weight:1000;letter-spacing:.15em;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+.mission-copy h2{margin:0 0 4px;font-size:19px;font-weight:1000}.mission-copy p{margin:0;color:#b8c7eb;font-size:13px;line-height:1.55;font-weight:700}
+.given-box{padding:12px 13px;border-radius:14px;background:rgba(8,18,48,.45);border:1px solid rgba(255,255,255,.08)}
+.given-label{display:block;color:#91a9e3;font-size:9px;letter-spacing:.14em;font-weight:1000;text-transform:uppercase;margin-bottom:5px}.given-box strong{font-size:14px;font-weight:1000;color:#fff}
+.objective{margin-top:auto;display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:13px;background:rgba(255,214,92,.1);border:1px solid rgba(255,214,92,.22);color:#ffebad;font-size:12px;font-weight:800}.objective .target{font-size:19px;line-height:1}
+.diagram-panel{padding:15px;display:flex;flex-direction:column;min-width:0}
+.diagram-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:1px 2px 10px}.diagram-head strong{font-size:12px;font-weight:1000}.diagram-head span{color:#8fa3d8;font-size:9px;font-weight:900;letter-spacing:.08em}
+.diagram-stage{position:relative;min-height:260px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:17px;background-color:#101e46;background-image:linear-gradient(rgba(126,164,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(126,164,255,.09) 1px,transparent 1px),radial-gradient(ellipse at 50% 45%,rgba(69,119,224,.22),transparent 60%);background-size:24px 24px,24px 24px,auto}
+.diagram-stage:before,.diagram-stage:after{content:"";position:absolute;width:80px;height:80px;border-radius:14px;background:linear-gradient(145deg,rgba(72,132,244,.12),rgba(72,132,244,0));transform:rotate(45deg);pointer-events:none}.diagram-stage:before{top:-42px;left:-28px}.diagram-stage:after{right:-25px;bottom:-46px}
+.diagram-stage svg{position:relative;z-index:1;width:min(100%,520px);max-height:300px;display:block;overflow:visible;filter:drop-shadow(0 7px 12px rgba(0,0,0,.18))}
+.diagram-legend{display:flex;justify-content:center;gap:17px;flex-wrap:wrap;margin-top:10px;color:#d9e5ff;font-size:11px;font-weight:1000}.legend-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}.legend-a{background:#00a2ff}.legend-b{background:#02b757}.legend-highlight{background:#ffd54a}
+.answer-panel{margin-top:16px;padding:19px 20px}
+.answer-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.step-title{display:flex;gap:11px;align-items:center}.step-number{flex:none;width:31px;height:31px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,#54e7ff,#3a8dff);box-shadow:0 4px 0 #2059b4;color:#0c2d5b;font-size:14px;font-weight:1000}.step-title h3{margin:0;font-size:16px;font-weight:1000}.step-title p{margin:2px 0 0;color:#9eb0df;font-size:11px;font-weight:800}
+.selection-count{padding:6px 9px;border-radius:8px;background:rgba(255,255,255,.07);color:#b2c4ef;font-size:10px;font-weight:1000;white-space:nowrap}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:16px}
+.choice{position:relative;display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 12px;text-align:left;color:#eef4ff;background:linear-gradient(145deg,#253966,#1c2d59);border:1px solid rgba(255,255,255,.12);border-radius:13px;cursor:pointer;font-size:13px;font-weight:900;transition:transform .14s,border-color .14s,background .14s;}
+.choice:hover:not(:disabled){transform:translateY(-2px);border-color:rgba(80,225,255,.7)}.choice:disabled{cursor:default;opacity:.95}
+.choice-index{flex:none;width:23px;height:23px;display:grid;place-items:center;border-radius:7px;background:rgba(255,255,255,.09);color:#9fb4e8;font-size:10px;font-weight:1000}
+.choice.selected{border:1.5px solid var(--cyan);background:linear-gradient(145deg,rgba(44,125,183,.62),rgba(32,60,125,.85));box-shadow:inset 0 0 0 1px rgba(80,225,255,.15)}
+.choice.correct{border-color:rgba(69,230,162,.8);background:linear-gradient(145deg,rgba(30,133,105,.62),rgba(22,83,81,.85));color:#d5ffed}
+.choice.incorrect{border-color:var(--red);animation:shake .3s}
+.choice.selected .choice-index{background:var(--cyan);color:#0a3c6b}.choice.correct .choice-index{background:var(--green);color:#064d3b}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.answer-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}.answer-message{font-size:12px;color:#9fb1de;font-weight:800;min-height:18px}.answer-message.good{color:var(--green)}.answer-message.error{color:#ff91a2}
+.criterion-panel{margin-top:14px;padding:19px 20px;animation:slideUp .25s ease-out}.criterion-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:15px}
+.criterion{min-height:93px;border:1px solid rgba(255,255,255,.12);border-radius:14px;background:linear-gradient(145deg,#293d71,#1b2d5a);color:#fff;cursor:pointer;padding:12px 10px;box-shadow:0 4px 0 rgba(0,0,0,.18);transition:transform .15s,border-color .15s}.criterion:hover{transform:translateY(-3px);border-color:var(--purple)}.criterion b{display:block;font-size:22px;font-weight:1000;color:#c6b6ff}.criterion span{display:block;margin-top:3px;color:#aebde3;font-size:10px;line-height:1.3;font-weight:800}
+@keyframes slideUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.modal-backdrop{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(4,9,28,.78);backdrop-filter:blur(9px);animation:fadeIn .2s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{position:relative;width:min(440px,100%);overflow:hidden;text-align:center;padding:27px 25px 23px;border-radius:27px;background:linear-gradient(150deg,#273d78,#172750);border:1px solid rgba(255,255,255,.22);box-shadow:0 25px 80px rgba(0,0,0,.5)}
+.modal:before{content:"";position:absolute;inset:0 0 auto;height:120px;background:radial-gradient(ellipse at 50% -20%,rgba(83,226,255,.3),transparent 70%);pointer-events:none}
+.modal-avatar{display:flex;justify-content:center;position:relative;z-index:1;margin:0 auto 6px}.modal-title{position:relative;margin:7px 0 5px;font-size:25px;font-weight:1000}.modal-sub{margin:0;color:#b4c5eb;font-size:12px;font-weight:800}
+.stars-big{margin:12px 0;color:#ffdf65;font-size:32px;letter-spacing:4px;text-shadow:0 3px 0 #9d6922}
+.reward-box{display:flex;align-items:center;justify-content:center;gap:12px;margin:15px 0;padding:12px;border-radius:14px;background:rgba(9,20,50,.43);border:1px solid rgba(255,255,255,.1)}
+.reward-icon{font-size:29px}.reward-text{text-align:left}.reward-text strong{display:block;font-size:13px}.reward-text span{color:#a8b9e2;font-size:10px;font-weight:800}
+.proof-line{padding:10px;border-radius:11px;background:rgba(80,225,255,.09);color:#d9f8ff;font-size:12px;font-weight:900}
+.modal-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:19px}
+.confetti{position:fixed;top:-25px;z-index:12;pointer-events:none;font-size:22px;animation:fall 2.5s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(580deg);opacity:.2}}
+.avatar-preview{position:relative;width:72px;height:122px;flex:none;filter:drop-shadow(0 5px 4px rgba(0,0,0,.18))}
+.avatar-preview i{position:absolute;display:block}.avatar-preview .head{left:20px;top:0;width:32px;height:32px;border-radius:6px;background:linear-gradient(135deg,#ffe58b,#f8b93f)}
+.avatar-preview .head:before{content:"••";position:absolute;left:7px;top:5px;color:#273354;font-size:15px;letter-spacing:3px}.avatar-preview .head:after{content:"";position:absolute;left:11px;top:21px;width:10px;height:4px;border-bottom:2px solid #553827;border-radius:0 0 8px 8px}
+.avatar-preview .torso{left:15px;top:35px;width:42px;height:38px;border-radius:4px;background:linear-gradient(135deg,#46c7ff,#247bdf)}
+.avatar-preview .arm{top:36px;width:12px;height:36px;border-radius:4px;background:#f4c15a}.avatar-preview .arm.l{left:1px}.avatar-preview .arm.r{left:59px}
+.avatar-preview .leg{top:76px;width:18px;height:36px;border-radius:3px;background:#354778}.avatar-preview .leg.l{left:16px}.avatar-preview .leg.r{left:39px}
+.avatar-preview .cape{display:none;left:9px;top:37px;width:54px;height:50px;background:#c62f53;border-radius:5px;z-index:-1}.avatar-preview .hat{display:none;left:16px;top:-8px;width:40px;height:12px;border-radius:8px 8px 2px 2px;background:#e53b4c;box-shadow:0 3px 0 #95213c}.avatar-preview .hoodie{display:none;left:15px;top:35px;width:42px;height:38px;background:linear-gradient(135deg,#b16aff,#713bd0);border-radius:4px}
+.avatar-preview .crown{display:none;left:20px;top:-15px;width:32px;height:19px;background:#ffd65c;clip-path:polygon(0 100%,0 20%,25% 58%,50% 0,75% 58%,100% 20%,100% 100%)}
+.avatar-preview.a1 .hat{display:block}.avatar-preview.a2 .hoodie{display:block}.avatar-preview.a2 .torso{display:none}.avatar-preview.a3 .cape{display:block}.avatar-preview.a4 .crown{display:block}
+.empty-state{color:#90a4d7}
+.footer-note{text-align:center;color:#667caf;font-size:10px;font-weight:800;margin-top:24px}
+@media(max-width:900px){#app{padding:14px 18px 38px}.hero{grid-template-columns:1fr 1fr;gap:16px}.world-scene{min-height:300px}.level-list{grid-template-columns:repeat(2,minmax(0,1fr))}.level-card{min-height:165px}.game-layout{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){#app{padding:10px 12px 30px}.topbar{margin-bottom:13px}.brand-name{font-size:14px}.top-right{gap:6px}.currency,.rank-pill{padding:7px 9px;font-size:11px}.rank-pill .rank-emoji{font-size:16px}.mini-avatar{width:32px;height:32px}.hero{grid-template-columns:1fr;gap:12px}.hero-copy{padding:15px 3px 8px}.hero-desc{font-size:14px;margin:8px 0 14px}.hero-actions .btn{min-height:44px;padding:10px 15px}.world-scene{min-height:260px}.section-heading{margin:25px 0 12px;align-items:center}.section-heading h2{font-size:22px}.section-heading p{display:none}.level-map{padding:13px}.level-list{gap:10px}.level-card{min-height:154px;padding:12px}.level-card .level-icon{font-size:33px;margin:7px 0}.level-card .level-title{font-size:12px}.below-grid{grid-template-columns:1fr;gap:10px}.info-panel{padding:16px}.game-top{align-items:flex-start}.game-progress{min-width:0;flex:1;justify-content:flex-end}.game-progress .progress-track{max-width:90px}.game-title-row{align-items:flex-start;flex-direction:column;gap:7px}.game-title-row h1{font-size:28px}.game-layout{grid-template-columns:1fr}.mission-panel{padding:15px;display:grid;grid-template-columns:110px 1fr;gap:12px}.mission-illustration{height:105px;grid-row:span 2}.mission-copy h2{font-size:16px}.mission-copy p{font-size:12px}.given-box{grid-column:1/-1}.objective{grid-column:1/-1;margin-top:0}.diagram-panel{padding:11px}.diagram-stage{min-height:230px}.answer-panel,.criterion-panel{padding:15px}.choices{grid-template-columns:1fr;gap:7px;margin-top:12px}.choice{min-height:44px}.criterion-options{gap:7px}.criterion{min-height:83px;padding:9px 5px}.criterion b{font-size:20px}.criterion span{font-size:9px}.answer-head{align-items:center}.answer-footer{align-items:stretch}.answer-footer .btn{width:100%}.modal{padding:24px 17px 18px}}
+@media(max-width:380px){.currency .coin{display:none}.rank-pill{gap:4px}.level-card .level-title{font-size:11px}.level-card .level-stamp{font-size:8px;right:7px;top:7px}.level-card .level-stars{font-size:10px}.criterion-options{grid-template-columns:1fr}.criterion{min-height:65px}.criterion span{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="overlay"></div>
 <script>
-const L=[
-{e:"🖼️",t:"Рамка для фото",q:"Дан параллелограмм ABCD с диагональю AC. Докажи, что △ABC ≅ △CDA.",p:"△ABC ≅ △CDA",
- P:{A:[0,0],B:[4,0],C:[5.2,2.4],D:[1.2,2.4]},S:["AB","BC","CD","DA","AC"],tr:["ABC","CDA"],
- ok:["AB = CD (противоположные стороны)","BC = DA (противоположные стороны)","AC — общая сторона"],
- no:["AB = BC (соседние стороны)","∠B = 90°","AC ⊥ BD"],c:"ССС"},
-{e:"⛺",t:"Палатка",q:"Палатка ABC равнобедренная (AC = BC), M — середина основания AB. Докажи, что △AMC ≅ △BMC.",p:"△AMC ≅ △BMC",
- P:{A:[0,0],B:[5,0],C:[2.5,3.4],M:[2.5,0]},S:["AB","BC","CA","CM"],tr:["AMC","BMC"],
- T:[["AC",1],["BC",1],["AM",2],["MB",2]],lab:{M:[0,16]},
- ok:["AC = BC (треугольник равнобедренный)","AM = BM (M — середина AB)","CM — общая сторона"],
- no:["∠A = 90°","CM = AB","∠ACM = 60°"],c:"ССС"},
-{e:"✂️",t:"Ножницы",q:"Отрезки AB и CD пересекаются в точке O — середине каждого. Докажи, что △AOC ≅ △BOD.",p:"△AOC ≅ △BOD",
- P:{A:[0,.4],B:[5,2.6],C:[.6,3],D:[4.4,0],O:[2.5,1.5]},S:["AB","CD","AC","BD"],tr:["AOC","BOD"],
- T:[["AO",1],["OB",1],["CO",2],["OD",2]],lab:{O:[7,17]},
- ok:["AO = BO (O — середина AB)","CO = DO (O — середина CD)","∠AOC = ∠BOD (вертикальные)"],
- no:["AC = BD","∠AOC = ∠AOD","AB ⊥ CD"],c:"САС"},
-{e:"💎",t:"Бриллиант",q:"ABCD — ромб, O — точка пересечения диагоналей. Докажи, что △AOB ≅ △COB.",p:"△AOB ≅ △COB",
- P:{A:[0,2],B:[3,0],C:[6,2],D:[3,4],O:[3,2]},S:["AB","BC","CD","DA","AC","BD"],tr:["AOB","COB"],lab:{O:[11,-8]},
- ok:["AB = CB (стороны ромба)","AO = CO (диагонали делятся пополам)","BO — общая сторона"],
- no:["AO = BO","AC = BD","∠A = ∠B"],c:"ССС"},
-{e:"🧩",t:"Плитка",q:"ABCD — квадрат, E лежит на AB, F — на BC, причём AE = BF. Докажи, что △DAE ≅ △ABF.",p:"△DAE ≅ △ABF",
- P:{A:[0,0],B:[4,0],C:[4,4],D:[0,4],E:[1.5,0],F:[4,1.5]},S:["AB","BC","CD","DA","DE","AF"],tr:["DAE","ABF"],
- T:[["AE",1],["BF",1]],R:["A:B:D","B:C:A"],
- ok:["DA = AB (стороны квадрата)","AE = BF (по условию)","∠DAE = ∠ABF = 90°"],
- no:["DE = AF (по условию)","AE = AD","∠ADE = 45°"],c:"САС"},
-{e:"🎄",t:"Ёлочка",q:"В треугольнике ABC отрезок CD — биссектриса угла C и перпендикулярен AB. Докажи, что △ACD ≅ △BCD.",p:"△ACD ≅ △BCD",
- P:{A:[0,0],B:[6,0],C:[3,4],D:[3,0]},S:["AB","BC","CA","CD"],tr:["ACD","BCD"],R:["D:A:C"],A:["C:A:D","C:D:B"],
- ok:["∠ACD = ∠BCD (CD — биссектриса)","CD — общая сторона","∠ADC = ∠BDC = 90°"],
- no:["AD = BD (по условию)","AC = BC (по условию)","∠A = ∠B (по условию)"],c:"УСУ"},
-{e:"🪟",t:"Окно",q:"O — центр параллелограмма ABCD. Прямая через O пересекает AB в M и CD в N. Докажи, что △AOM ≅ △CON.",p:"△AOM ≅ △CON",
- P:{A:[0,0],B:[4,0],C:[5.2,2.4],D:[1.2,2.4],O:[2.6,1.2],M:[1.4,0],N:[3.8,2.4]},S:["AB","BC","CD","DA","AC","BD","MN"],tr:["AOM","CON"],lab:{O:[8,17]},
- ok:["AO = CO (диагонали делятся пополам)","∠AOM = ∠CON (вертикальные)","∠OAM = ∠OCN (накрест лежащие, AB ∥ CD)"],
- no:["OM = ON (по условию)","AM = CN","∠AMO = 90°"],c:"УСУ"},
-{e:"🪁",t:"Воздушный змей",q:"M — середина BC. На луче AM отложен отрезок MD = AM. Докажи, что △ABM ≅ △DCM.",p:"△ABM ≅ △DCM",
- P:{A:[.5,2.6],B:[0,0],C:[5.6,0],M:[2.8,0],D:[5.2,-2.6]},S:["AB","BC","CA","AD","CD"],tr:["ABM","DCM"],
- T:[["BM",1],["MC",1],["AM",2],["MD",2]],lab:{M:[-9,15]},
- ok:["BM = CM (M — середина BC)","AM = DM (по построению)","∠AMB = ∠DMC (вертикальные)"],
- no:["AB = AC","∠BAM = ∠CDM (по условию)","AD ⊥ BC"],c:"САС"}];
-const MC=[["🖼️","Рамка в доме"],["🏠","Крыша дома"],["⛏️","Кирки крест-накрест"],["💎","Алмазная руда"],["🧱","Каменный блок"],["🌲","Ель в тайге"],["🌀","Портал в Нижний мир"],["🦋","Полёт на элитрах"]];
-L.forEach((l,i)=>{l.e=MC[i][0];l.t=MC[i][1]});
-const BADGE=["🪓","⛏️","⚒️","🗡️","🏹","🛡️","💎","🐉"];
-const CR=[["ССС","три стороны"],["САС","две стороны и угол между ними"],["УСУ","сторона и два угла при ней"]];
-const RANKS=[[0,"Новичок","🌱"],[50,"Шахтёр","⛏️"],[110,"Кузнец","🛡️"],[170,"Победитель Дракона","🐉"]];
-let S={done:{},xp:0},G=null;
-try{const r=localStorage.getItem("gq1");if(r)S=JSON.parse(r)}catch(e){}
-const save=()=>{try{localStorage.setItem("gq1",JSON.stringify(S))}catch(e){}};
-const $=s=>document.querySelector(s);
-const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* Сами условия задач и их математическое содержание сохранены.
+   Из вариантов ответов убраны пояснения в скобках. */
+const LEVELS = [
+  {e:"🟦",t:"Платформа и Truss",q:"ABCD — прямоугольник, AC — диагональ.",s:"Балка Truss разрезала твою платформу на два треугольника.",p:"△ABC ≅ △CDA",
+   P:{A:[0,0],B:[5,0],C:[5,3],D:[0,3]},S:["AB","BC","CD","DA","AC"],tr:["ABC","CDA"],R:["A:B:D","C:D:B"],
+   ok:["AB = CD","BC = DA","AC — общая сторона"],
+   no:["AB = BC","AC ⊥ BD","∠ACB = 45°"],c:"ССС",it:["🧢","Красная кепка"],pre:"STAGE 01",color:"c1"},
+  {e:"💎",t:"Кристалл",q:"ABCD — ромб (все стороны равны), AC — диагональ.",s:"Диагональ разрезала кристалл на два треугольника.",p:"△ABC ≅ △ADC",
+   P:{A:[0,2],B:[3,0],C:[6,2],D:[3,4]},S:["AB","BC","CD","DA","AC"],tr:["ABC","ADC"],T:[["AB",1],["BC",1],["CD",1],["DA",1]],
+   ok:["AB = AD","CB = CD","AC — общая сторона"],
+   no:["AC = BD","∠B = 90°","∠BAC = 45°"],c:"ССС",it:["👕","Фиолетовая толстовка"],pre:"STAGE 02",color:"c2"},
+  {e:"🚩",t:"Флаг на чекпоинте",q:"D — середина AB, CD ⊥ AB.",s:"Флагшток стоит посередине края, а растяжки тянутся к краям.",p:"△ACD ≅ △BCD",
+   P:{A:[0,0],B:[6,0],C:[3,4],D:[3,0]},S:["AB","AC","BC","CD"],tr:["ACD","BCD"],T:[["AD",1],["DB",1]],R:["D:A:C","D:B:C"],
+   ok:["AD = BD","∠ADC = ∠BDC = 90°","CD — общая сторона"],
+   no:["AC = BC","∠A = ∠B","AD = CD"],c:"САС",it:["🦸","Красный плащ"],pre:"STAGE 03",color:"c3"},
+  {e:"📐",t:"Клин (WedgePart)",q:"BD — биссектриса угла B, BD ⊥ AC.",s:"Балка в клине делит угол B пополам и стоит под прямым углом к AC.",p:"△ABD ≅ △CBD",
+   P:{A:[4,4],B:[0,2],C:[4,0],D:[4,2]},S:["AB","BC","CA","BD"],tr:["ABD","CBD"],R:["D:A:B"],A:["B:A:D","B:D:C"],
+   ok:["∠ABD = ∠CBD","∠ADB = ∠CDB = 90°","BD — общая сторона"],
+   no:["AD = CD","AB = CB","∠A = ∠C = 60°"],c:"УСУ",it:["👑","Золотая корона"],pre:"STAGE 04",color:"c4"}
+];
+const CRITERIA = [["ССС","три стороны"],["САС","две стороны и угол между ними"],["УСУ","сторона и два угла при ней"]];
+const RANKS = [[0,"Нуб","🐣"],[40,"Строитель","🔨"],[100,"Про-билдер","⚙️"],[160,"Разработчик","💻"]];
+const STORAGE_KEY = "obby1";
+let state = {done:{},r:0};
+let game = null;
+let resetArmed = false;
+try {
+  const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+  if (stored && typeof stored === "object") {
+    state.r = Number.isFinite(stored.r) ? Math.max(0, stored.r) : 0;
+    state.done = stored.done && typeof stored.done === "object" ? stored.done : {};
+  }
+} catch (_) {}
+const $ = selector => document.querySelector(selector);
+const save = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {} };
+const shuffle = array => { const a = array.slice(); for (let i=a.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const completedCount = () => LEVELS.reduce((n,_,i)=>n+(state.done[i]?1:0),0);
+const totalStars = () => LEVELS.reduce((n,_,i)=>n+(Number(state.done[i])||0),0);
+const rank = () => { let current=RANKS[0]; RANKS.forEach(item=>{if(state.r>=item[0])current=item;}); return current; };
+const nextRank = () => RANKS.find(item=>item[0]>state.r) || null;
+const rubux = value => `<span class="coin">R</span><span>${value} R$</span>`;
+const avatarClass = () => [0,1,2,3].filter(i=>state.done[i]).map(i=>`a${i+1}`).join(" ");
+const avatar = () => `<div class="avatar-preview ${avatarClass()}" aria-label="Аватар игрока"><i class="cape"></i><i class="head"></i><i class="hat"></i><i class="crown"></i><i class="torso"></i><i class="hoodie"></i><i class="arm l"></i><i class="arm r"></i><i class="leg l"></i><i class="leg r"></i></div>`;
 
-function fig(l){
- const ks=Object.keys(l.P),xs=ks.map(k=>l.P[k][0]),ys=ks.map(k=>l.P[k][1]);
- const W=300,H=190,mx=Math.min(...xs),Mx=Math.max(...xs),my=Math.min(...ys),My=Math.max(...ys);
- const s=Math.min((W-76)/(Mx-mx||1),(H-56)/(My-my||1));
- const ox=(W-(Mx-mx)*s)/2-mx*s,oy=(H-(My-my)*s)/2-my*s,T={};
- ks.forEach(k=>T[k]=[l.P[k][0]*s+ox,H-(l.P[k][1]*s+oy)]);
- const cx=ks.reduce((a,k)=>a+T[k][0],0)/ks.length,cy=ks.reduce((a,k)=>a+T[k][1],0)/ks.length;
- const u=(a,b)=>{const d=[b[0]-a[0],b[1]-a[1]],n=Math.hypot(...d)||1;return[d[0]/n,d[1]/n]};
- let o="";
- l.tr.forEach((t,i)=>o+=`<polygon points="${[...t].map(k=>T[k].join(",")).join(" ")}" fill="var(--t${i+1})" opacity=".85"/>`);
- l.S.forEach(g=>o+=`<line x1="${T[g[0]][0]}" y1="${T[g[0]][1]}" x2="${T[g[1]][0]}" y2="${T[g[1]][1]}" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>`);
- (l.T||[]).forEach(([g,n])=>{const a=T[g[0]],b=T[g[1]],d=u(a,b),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];
-  for(let i=0;i<n;i++){const q=(i-(n-1)/2)*4.5,c=[m[0]+d[0]*q,m[1]+d[1]*q];
-   o+=`<line x1="${c[0]+d[1]*6}" y1="${c[1]-d[0]*6}" x2="${c[0]-d[1]*6}" y2="${c[1]+d[0]*6}" stroke="var(--ink)" stroke-width="2"/>`}});
- (l.R||[]).forEach(r=>{const[v,a,b]=r.split(":"),V=T[v],d1=u(V,T[a]),d2=u(V,T[b]),k=9,
-  p1=[V[0]+d1[0]*k,V[1]+d1[1]*k],p2=[V[0]+d2[0]*k,V[1]+d2[1]*k],m=[p1[0]+d2[0]*k,p1[1]+d2[1]*k];
-  o+=`<path d="M${p1}L${m}L${p2}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`});
- (l.A||[]).forEach(r=>{const[v,a,b]=r.split(":"),V=T[v],d1=u(V,T[a]),d2=u(V,T[b]),k=24,sw=(d1[0]*d2[1]-d1[1]*d2[0])>0?1:0;
-  o+=`<path d="M${V[0]+d1[0]*k},${V[1]+d1[1]*k}A${k},${k} 0 0 ${sw} ${V[0]+d2[0]*k},${V[1]+d2[1]*k}" fill="none" stroke="var(--pk)" stroke-width="3"/>`});
- ks.forEach(k=>{const p=T[k],d=u([cx,cy],p),f=(l.lab||{})[k]||[d[0]*15,d[1]*15];
-  o+=`<text x="${p[0]+f[0]}" y="${p[1]+f[1]+5}" text-anchor="middle" font-size="17" font-style="italic" font-weight="700" fill="var(--ink)">${k}</text>`});
- return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Чертёж">${o}</svg>`}
+function renderHome(){
+  game = null;
+  const currentRank = rank();
+  const next = nextRank();
+  const completed = completedCount();
+  const pct = completed/LEVELS.length*100;
+  const firstOpen = LEVELS.findIndex((_,i)=>!state.done[i]);
+  const continueIndex = firstOpen < 0 ? 3 : firstOpen;
+  const heroHat = state.done[0] ? "unlock-1" : "";
+  $("#app").innerHTML = `
+  <header class="topbar">
+    <div class="brand"><div class="brand-cube">⬡</div><div><div class="brand-name">OBBY WORLD</div><div class="brand-sub">GEOMETRY QUEST</div></div></div>
+    <div class="top-right"><div class="currency">${rubux(state.r)}</div><div class="rank-pill"><span class="rank-emoji">${currentRank[2]}</span><span>${currentRank[1]}</span></div><div class="mini-avatar">🧑</div></div>
+  </header>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR NEXT OB​​BY ADVENTURE</div>
+      <h1>OBBY <span>МАШИ</span></h1>
+      <p class="hero-desc">Добро пожаловать в свой мир! Собери четыре участка obby, проходи испытания, открывай новые скины и прокачивай ранг строителя.</p>
+      <div class="hero-actions"><button class="btn btn-primary" onclick="startLevel(${continueIndex})">${completed===4?"↻ Играть снова":"▶ Продолжить игру"}</button><button class="btn btn-ghost" onclick="document.getElementById('level-map').scrollIntoView({behavior:'smooth'})">🗺 Карта obby</button></div>
+      <div class="hero-note">★ 4 этапа · 4 награды · 1 большой obby-проект</div>
+    </div>
+    <div class="world-scene" aria-label="Игровой мир с парящими платформами">
+      <div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="mountain m1"></div><div class="mountain m2"></div>
+      <div class="scene-label">MASHI'S WORLD</div><div class="scene-tag">✦ BUILD YOUR OBBY</div>
+      <div class="island i1"></div><div class="island i2"></div><div class="island i3"></div>
+      <div class="block-step"></div><div class="block-step s2"></div><div class="block-step s3"></div>
+      <div class="scene-flag">🚩</div><div class="scene-coin one">✦</div><div class="scene-coin two">✦</div>
+      <div class="roblox-avatar ${heroHat}"><i class="hat"></i><i class="head"></i><i class="body"></i><i class="arm l"></i><i class="arm r"></i><i class="leg l"></i><i class="leg r"></i></div>
+      <div class="scene-bottom"><span>✦ OBBY ISLANDS</span><span>⬡ CHECKPOINT AHEAD</span></div>
+    </div>
+  </section>
+  <section id="level-map">
+    <div class="section-heading"><div><div class="section-kicker">THE ADVENTURE MAP</div><h2>Твой маршрут</h2></div><div class="progress-summary"><span>${completed}/4 пройдено</span><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div></div></div>
+    <div class="level-map">
+      <div class="level-list">${LEVELS.map((level,i)=>{
+        const unlocked = i===0 || !!state.done[i-1];
+        const stars = Number(state.done[i])||0;
+        return `<button class="level-card ${level.color}" onclick="startLevel(${i})" ${unlocked?"":"disabled"}>
+          <span class="level-num">${level.pre}</span><span class="level-stamp">${state.done[i]?"CLEARED":unlocked?"PLAY":"LOCKED"}</span>
+          <span class="level-icon">${unlocked?level.e:"🔒"}</span><span class="level-title">${level.t}</span>
+          <span class="level-state">${state.done[i]?"Чекпоинт сохранён":""+(unlocked?"Нажми, чтобы войти":"Пройди прошлый этап")}</span>
+          ${state.done[i]?`<span class="level-stars">${"★".repeat(stars)}${"☆".repeat(3-stars)}</span>`:""}
+        </button>`;
+      }).join("")}</div>
+      <div class="map-hint"><span>💡</span><span><b>Как играть:</b> выбери три верных утверждения на каждом этапе, а затем укажи признак равенства треугольников.</span></div>
+    </div>
+  </section>
+  <section class="below-grid">
+    <div class="info-panel"><div class="panel-head"><h3>🎒 Инвентарь</h3><span class="panel-tag">COLLECT ITEMS</span></div>
+      <div class="inventory">${LEVELS.map((level,i)=>`<div class="inventory-slot ${state.done[i]?"":"off"}" title="${level.it[1]}">${level.it[0]}</div>`).join("")}</div>
+      <div class="inventory-label">${completed} из 4 предметов разблокировано</div>
+    </div>
+    <div class="info-panel"><div class="panel-head"><h3>🏆 Твой ранг</h3><span class="panel-tag">PLAYER LEVEL</span></div>
+      <div class="rank-progress"><div class="rank-emblem">${currentRank[2]}</div><div class="rank-details"><div class="rank-name">${currentRank[1]}</div><div class="rank-next">${next?`${Math.max(0,next[0]-state.r)} R$ до ранга «${next[1]}»`:"Максимальный ранг достигнут!"}</div><div class="rank-bar"><span style="width:${next?Math.min(100,(state.r-currentRank[0])/(next[0]-currentRank[0])*100):100}%"></span></div></div></div>
+    </div>
+  </section>
+  <div class="reset-row"><button class="reset-btn" onclick="resetProgress(this)">↻ Сбросить прогресс</button></div>
+  <div class="footer-note">OBBY WORLD · MATH QUEST · HAVE FUN BUILDING</div>`;
+}
 
-function rank(){let r=RANKS[0];RANKS.forEach(x=>{if(S.xp>=x[0])r=x});return r}
-function home(){
- G=null;const r=rank(),n=RANKS.find(x=>x[0]>S.xp),pct=n?Math.round((S.xp-r[0])/(n[0]-r[0])*100):100,cnt=Object.keys(S.done).length;
- let h=`<div class="top"><h1>⛏️ Шахта подударности</h1><div>${r[2]} ${r[1]} · ⚡ ${S.xp} XP · пройдено ${cnt}/${L.length}</div>
- <div class="bar"><i style="width:${pct}%"></i></div><small>${n?`До ранга «${n[1]}»: ${n[0]-S.xp} XP`:"Максимальный ранг!"}</small></div>
- <p style="color:var(--mut);margin:0 0 12px">Спустись в шахту: на каждом уровне собери доказательство из верных равенств, выбери признак подударности и добудь алмазы и значок.</p><div class="grid">`;
- L.forEach((l,i)=>{const ok=i==0||S.done[i-1],st=S.done[i];
-  h+=`<button class="lv" ${ok?"":"disabled"} onclick="play(${i})"><b>${ok?(st?BADGE[i]:l.e):"🔒"}</b>Уровень ${i+1}<span>${l.t}</span><span>${st?"💎".repeat(st):ok?"ещё не пройден":""}</span></button>`});
- $("#app").innerHTML=h+`</div><div class="row"><button class="btn g" onclick="rst(this)">Начать заново</button></div>`}
-let rc=0;function rst(b){if(!rc){rc=1;b.textContent="Нажми ещё раз, чтобы сбросить";return}rc=0;S={done:{},xp:0};save();home()}
+function resetProgress(button){
+  if(!resetArmed){resetArmed=true;button.textContent="Нажми ещё раз, чтобы удалить весь прогресс";setTimeout(()=>{resetArmed=false;if(button.isConnected)button.textContent="↻ Сбросить прогресс";},3500);return;}
+  resetArmed=false;state={done:{},r:0};save();renderHome();
+}
 
-function play(i){const l=L[i];G={i,m:0,step:1,sel:new Set(),bad:[],msg:"",it:shuf(l.ok.map(t=>[t,1]).concat(l.no.map(t=>[t,0])))};draw()}
-function draw(){
- const l=L[G.i],s2=G.step>1;
- const chips=G.it.map((x,k)=>`<button class="chip ${G.sel.has(k)?"on":""} ${s2&&x[1]?"ok":""} ${G.bad.includes(k)?"bad":""}" ${s2?"disabled":""} onclick="tog(${k})">${x[0]}</button>`).join("");
- const step=s2?`<div class="card"><b>Шаг 2.</b> Какой признак подударности подходит?<div class="row">${CR.map(c=>`<button class="crit" onclick="pick('${c[0]}')"><b>${c[0]}</b><span>${c[1]}</span></button>`).join("")}</div></div>`:"";
- $("#app").innerHTML=`<button class="back" onclick="home()">← К карте</button>
- <div class="card"><div class="scene">${l.e} Уровень ${G.i+1} · ${l.t}</div><div>${l.q}</div>${fig(l)}</div>
- <div class="card"><b>Шаг 1.</b> Выбери три верных равенства для доказательства.<div class="chips">${chips}</div>
- ${s2?"":`<div class="row"><button class="btn" onclick="chk()" ${G.sel.size?"":"disabled"}>Проверить</button></div>`}
- <div class="msg">${G.msg}</div></div>${step}`}
-function tog(k){G.bad=[];G.sel.has(k)?G.sel.delete(k):G.sel.add(k);draw()}
-function chk(){
- const wrong=[...G.sel].filter(k=>!G.it[k][1]),miss=G.it.filter((x,k)=>x[1]&&!G.sel.has(k)).length;
- if(!wrong.length&&!miss){G.step=2;G.msg="Верно! Все три равенства на месте.";boom(10)}
- else{G.m++;G.bad=wrong;wrong.forEach(k=>G.sel.delete(k));G.msg=`Пока не всё: лишних — ${wrong.length}, не хватает — ${miss}. Лишние убраны, попробуй ещё.`}
- draw()}
-function pick(c){const l=L[G.i];
- if(c==l.c)return fin();
- G.m++;G.msg="Не тот признак. Посмотри, что именно у тебя равно: стороны или углы и в каком порядке.";draw()}
-function fin(){
- const i=G.i,l=L[i],st=Math.max(1,3-G.m),old=S.done[i]||0;
- const gain=old?Math.max(0,st-old)*10:10+st*10;
- S.done[i]=Math.max(st,old);S.xp+=gain;save();boom(34);
- const all=Object.keys(S.done).length==L.length;
- $("#ov").innerHTML=`<div class="ov"><div class="modal"><div class="big">${BADGE[i]}</div><h2 style="margin:6px 0">${all&&i==L.length-1?"Ты победила Дракона Края!":"Достижение получено!"}</h2>
- <div class="st">${"💎".repeat(st)}${"◇".repeat(3-st)}</div>
- <p><b>${l.p}</b> по признаку <b>${l.c}</b></p><p>⚡ +${gain} XP · ${rank()[2]} ${rank()[1]}</p>
- <div class="row" style="justify-content:center">${i<L.length-1?`<button class="btn" onclick="nxt(${i+1})">Дальше ▶</button>`:""}<button class="btn g" onclick="cl();home()">На карту</button></div></div></div>`}
-function cl(){$("#ov").innerHTML=""}
-function nxt(i){cl();play(i)}
-function boom(n){const em=["💎","✨","🟩","⛏️","🧱","💚"];
- for(let k=0;k<n;k++){const s=document.createElement("span");s.className="conf";s.textContent=em[k%em.length];
-  s.style.left=Math.random()*100+"vw";s.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),3200)}}
-home();
-</script></body></html>
+function startLevel(index){
+  if(index>0&&!state.done[index-1])return;
+  const level=LEVELS[index];
+  game={index,errors:0,step:1,selected:new Set(),wrong:[],message:"Выбери три верных утверждения.",messageType:"",items:shuffle(level.ok.map(text=>({text,correct:true})).concat(level.no.map(text=>({text,correct:false}))))};
+  renderGame();
+}
+function parseHighlight(text){
+  const withoutNote=text.split(" (")[0];
+  const angles=[];
+  const cleaned=withoutNote.replace(/∠([A-Z])([A-Z])([A-Z])/g,(_,a,b,c)=>{angles.push([a,b,c]);return " ";});
+  return {angles,segments:cleaned.match(/\b[A-Z]{2}\b/g)||[]};
+}
+function diagram(level,highlights=[]){
+  const keys=Object.keys(level.P),xs=keys.map(k=>level.P[k][0]),ys=keys.map(k=>level.P[k][1]);
+  const W=420,H=250,minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+  const scale=Math.min((W-104)/(maxX-minX||1),(H-65)/(maxY-minY||1));
+  const offX=(W-(maxX-minX)*scale)/2-minX*scale,offY=(H-(maxY-minY)*scale)/2-minY*scale,points={};
+  keys.forEach(k=>points[k]=[level.P[k][0]*scale+offX,H-(level.P[k][1]*scale+offY)]);
+  const center=keys.reduce((acc,k)=>[acc[0]+points[k][0]/keys.length,acc[1]+points[k][1]/keys.length],[0,0]);
+  const unit=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1;return[dx/len,dy/len];};
+  let out="";
+  level.tr.forEach((triangle,i)=>out+=`<polygon points="${[...triangle].map(k=>points[k].join(",")).join(" ")}" fill="${i?"#02b757":"#00a2ff"}" opacity=".66" stroke="rgba(255,255,255,.16)" stroke-width="1.5"/>`);
+  highlights.forEach(text=>{
+    const parsed=parseHighlight(text);
+    parsed.segments.forEach(segment=>{const a=points[segment[0]],b=points[segment[1]];if(a&&b)out+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#ffd54a" stroke-width="10" stroke-linecap="round" opacity=".9"/>`;});
+    parsed.angles.forEach(([a,b,c])=>{if(!(points[a]&&points[b]&&points[c]))return;const vertex=points[b],d1=unit(vertex,points[a]),d2=unit(vertex,points[c]),r=25,sweep=(d1[0]*d2[1]-d1[1]*d2[0])>0?1:0;out+=`<path d="M${vertex[0]+d1[0]*r},${vertex[1]+d1[1]*r} A${r},${r} 0 0 ${sweep} ${vertex[0]+d2[0]*r},${vertex[1]+d2[1]*r}" fill="none" stroke="#ffd54a" stroke-width="6" stroke-linecap="round"/>`;});
+  });
+  level.S.forEach(segment=>out+=`<line x1="${points[segment[0]][0]}" y1="${points[segment[0]][1]}" x2="${points[segment[1]][0]}" y2="${points[segment[1]][1]}" stroke="#f8fbff" stroke-width="3" stroke-linecap="round"/>`);
+  (level.T||[]).forEach(([segment,count])=>{const a=points[segment[0]],b=points[segment[1]],d=unit(a,b),mid=[(a[0]+b[0])/2,(a[1]+b[1])/2];for(let i=0;i<count;i++){const shift=(i-(count-1)/2)*5,mark=[mid[0]+d[0]*shift,mid[1]+d[1]*shift];out+=`<line x1="${mark[0]+d[1]*7}" y1="${mark[1]-d[0]*7}" x2="${mark[0]-d[1]*7}" y2="${mark[1]+d[0]*7}" stroke="#fff" stroke-width="2.5"/>`;}});
+  (level.R||[]).forEach(value=>{const [v,a,b]=value.split(":"),vertex=points[v],d1=unit(vertex,points[a]),d2=unit(vertex,points[b]),r=11,p1=[vertex[0]+d1[0]*r,vertex[1]+d1[1]*r],p2=[vertex[0]+d2[0]*r,vertex[1]+d2[1]*r],corner=[p1[0]+d2[0]*r,p1[1]+d2[1]*r];out+=`<path d="M${p1} L${corner} L${p2}" fill="none" stroke="#fff" stroke-width="2"/>`;});
+  (level.A||[]).forEach(value=>{const [v,a,b]=value.split(":"),vertex=points[v],d1=unit(vertex,points[a]),d2=unit(vertex,points[b]),r=27,sweep=(d1[0]*d2[1]-d1[1]*d2[0])>0?1:0;out+=`<path d="M${vertex[0]+d1[0]*r},${vertex[1]+d1[1]*r} A${r},${r} 0 0 ${sweep} ${vertex[0]+d2[0]*r},${vertex[1]+d2[1]*r}" fill="none" stroke="#ff6c8a" stroke-width="4"/>`;});
+  keys.forEach(k=>{const p=points[k],d=unit(center,p);out+=`<text x="${p[0]+d[0]*18}" y="${p[1]+d[1]*18+6}" text-anchor="middle" font-size="20" font-style="italic" font-weight="900" fill="#ffe17b" stroke="#101e46" stroke-width=".8" paint-order="stroke">${k}</text>`;});
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Геометрический чертёж">${out}</svg>`;
+}
+function renderGame(){
+  const level=LEVELS[game.index],criterionStep=game.step===2,selectedCount=game.selected.size;
+  const chosen=[...game.selected].map(i=>game.items[i].text);
+  const allProgress=(completedCount()+(state.done[game.index]?0:0))/LEVELS.length*100;
+  const choices=game.items.map((item,i)=>{
+    const selected=game.selected.has(i),isWrong=game.wrong.includes(i),showCorrect=criterionStep&&item.correct;
+    return `<button class="choice ${selected?"selected":""} ${showCorrect?"correct":""} ${isWrong?"incorrect":""}" ${criterionStep?"disabled":""} onclick="toggleChoice(${i})"><span class="choice-index">${String.fromCharCode(65+i)}</span><span>${item.text}</span></button>`;
+  }).join("");
+  $("#app").innerHTML=`
+    <div class="game-top"><button class="back-btn" onclick="renderHome()">← На карту</button><div class="game-progress"><span>CHECKPOINT ${game.index+1}/4</span><div class="progress-track"><div class="progress-fill" style="width:${Math.max(allProgress,(game.index+1)/4*20)}%"></div></div></div></div>
+    <div class="game-title-row"><h1>${level.e} ${level.t}</h1><span class="stage-chip">${level.pre} · GEOMETRY BUILD</span></div>
+    <div class="game-layout">
+      <section class="mission-panel">
+        <div class="mission-illustration"><span class="mission-label">BUILD AREA / ${String(game.index+1).padStart(2,"0")}</span><span class="mission-object">${level.e}</span><div class="mission-block"></div></div>
+        <div class="mission-copy"><h2>Твоё задание</h2><p>${level.s}</p></div>
+        <div class="given-box"><span class="given-label">Дано</span><strong>${level.q}</strong></div>
+        <div class="objective"><span class="target">🎯</span><span><b>Цель:</b> докажи, что синий и зелёный треугольники подударны.</span></div>
+      </section>
+      <section class="diagram-panel">
+        <div class="diagram-head"><strong>📐 Чертёж платформы</strong><span>LIVE BLUEPRINT</span></div>
+        <div class="diagram-stage">${diagram(level,chosen)}</div>
+        <div class="diagram-legend"><span><i class="legend-dot legend-a"></i>${level.p.split(" ≅ ")[0]}</span><span><i class="legend-dot legend-b"></i>${level.p.split(" ≅ ")[1]}</span><span><i class="legend-dot legend-highlight"></i>Выбранное условие</span></div>
+      </section>
+    </div>
+    <section class="answer-panel">
+      <div class="answer-head"><div class="step-title"><span class="step-number">1</span><div><h3>Собери доказательство</h3><p>Выбери 3 верных утверждения. Выбранные элементы подсветятся на чертеже.</p></div></div><span class="selection-count">${selectedCount} / 3</span></div>
+      <div class="choices">${choices}</div>
+      <div class="answer-footer"><div class="answer-message ${game.messageType}">${game.message}</div>${criterionStep?"":`<button class="btn btn-green" onclick="checkChoices()" ${selectedCount===3?"":"disabled"}>Проверить выбор →</button>`}</div>
+    </section>
+    ${criterionStep?`<section class="criterion-panel"><div class="step-title"><span class="step-number">2</span><div><h3>Выбери признак равенства треугольников</h3><p>Какой признак подходит для выбранных условий?</p></div></div><div class="criterion-options">${CRITERIA.map(([code,desc])=>`<button class="criterion" onclick="chooseCriterion('${code}')"><b>${code}</b><span>${desc}</span></button>`).join("")}</div></section>`:""}`;
+}
+function toggleChoice(index){
+  if(!game||game.step!==1)return;
+  game.wrong=[];
+  if(game.selected.has(index))game.selected.delete(index);
+  else if(game.selected.size>=3){game.message="Уже выбрано 3 утверждения. Сними одно, чтобы выбрать другое.";game.messageType="";}
+  else game.selected.add(index);
+  renderGame();
+}
+function checkChoices(){
+  const wrong=[...game.selected].filter(i=>!game.items[i].correct);
+  if(wrong.length===0){game.step=2;game.message="Верно! Все три утверждения выбраны. Теперь выбери признак.";game.messageType="good";celebrate(9);}
+  else{game.errors++;game.wrong=wrong;wrong.forEach(i=>game.selected.delete(i));game.message=`В выборе есть лишние утверждения: ${wrong.length}. Попробуй ещё раз.`;game.messageType="error";}
+  renderGame();
+}
+function chooseCriterion(code){
+  if(code===LEVELS[game.index].c){finishLevel();return;}
+  game.errors++;game.message="Не тот признак. Сопоставь выбранные стороны и углы.";game.messageType="error";renderGame();
+}
+function finishLevel(){
+  const index=game.index,level=LEVELS[index],stars=Math.max(1,3-game.errors),old=Number(state.done[index])||0;
+  const reward=old?Math.max(0,stars-old)*10:20+stars*10;
+  state.done[index]=Math.max(stars,old);state.r+=reward;save();celebrate(30);
+  const allDone=completedCount()===LEVELS.length;
+  const newRank=rank();
+  $("#overlay").innerHTML=`<div class="modal-backdrop"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="complete-title">
+    <div class="modal-avatar">${avatar()}</div>
+    <h2 class="modal-title" id="complete-title">${allDone?"Obby построен! 🎉":"Чекпоинт пройден!"}</h2>
+    <p class="modal-sub">${allDone?"Все четыре испытания завершены.":"Отличная работа, участок obby готов."}</p>
+    <div class="stars-big">${"★".repeat(stars)}${"☆".repeat(3-stars)}</div>
+    <div class="proof-line">${level.p} · признак ${level.c}</div>
+    <div class="reward-box"><div class="reward-icon">${level.it[0]}</div><div class="reward-text"><strong>${level.it[1]}</strong><span>Новая вещь для аватара · +${reward} R$</span></div></div>
+    ${allDone?`<p class="modal-sub">🏅 Значок «Строитель Obby» · ранг ${newRank[2]} ${newRank[1]}</p>`:""}
+    <div class="modal-actions">${index<LEVELS.length-1?`<button class="btn btn-green" onclick="closeModal();startLevel(${index+1})">Следующий этап ▶</button>`:""}<button class="btn btn-ghost" onclick="closeModal();renderHome()">На карту</button></div>
+  </div></div>`;
+}
+function closeModal(){$("#overlay").innerHTML="";}
+function celebrate(amount){
+  const icons=["🟦","🟩","⭐","🎉","💎","🟨","✦"];
+  for(let i=0;i<amount;i++){const piece=document.createElement("span");piece.className="confetti";piece.textContent=icons[i%icons.length];piece.style.left=(Math.random()*100)+"vw";piece.style.animationDelay=(Math.random()*.55)+"s";piece.style.animationDuration=(1.8+Math.random()*1.2)+"s";document.body.appendChild(piece);setTimeout(()=>piece.remove(),3400);}
+}
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&game){closeModal();renderHome();}});
+renderHome();
+</script>
+</body>
+</html>
